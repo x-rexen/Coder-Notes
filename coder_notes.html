@@ -1,0 +1,4421 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coder Notes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <style>
+/* Coder Notes - Dark Developer Theme */
+:root {
+  --bg-canvas: #0d1117;
+  --bg-panel: #161b22;
+  --bg-elevated: #21262d;
+  --bg-hover: #292e36;
+  --border: #30363d;
+  --border-subtle: #21262d;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --accent: #58a6ff;
+  --accent-soft: rgba(88, 166, 255, 0.14);
+  --accent-hover: #79b8ff;
+  --success: #3fb950;
+  --danger: #f85149;
+  --danger-soft: rgba(248, 81, 73, 0.15);
+  --ann-bg: rgba(210, 153, 34, 0.18);
+  --ann-border: #d29922;
+  --ann-active-bg: rgba(88, 166, 255, 0.28);
+  --ann-active-border: #58a6ff;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --sidebar-width: 256px;
+  --topbar-height: 52px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ===== Topbar ===== */
+.topbar {
+  height: var(--topbar-height);
+  min-height: var(--topbar-height);
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  z-index: 20;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.topbar-left {
+  flex: 1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  padding-right: 6px;
+  border-right: 1px solid var(--border);
+}
+
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.active-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.title-input {
+  flex: 1;
+  min-width: 80px;
+  max-width: 360px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.title-input:hover {
+  background: var(--bg-elevated);
+}
+
+.title-input:focus {
+  background: var(--bg-canvas);
+  border-color: var(--accent);
+}
+
+.save-status {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.toolbar-btn,
+.lang-btn,
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.toolbar-btn:hover,
+.lang-btn:hover {
+  background: var(--bg-hover);
+  border-color: #484f58;
+}
+
+.lang-btn {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+  border-color: rgba(88, 166, 255, 0.35);
+  background: var(--accent-soft);
+}
+
+.lang-btn:hover {
+  background: rgba(88, 166, 255, 0.24);
+}
+
+.primary-btn {
+  background: #238636;
+  border-color: rgba(240, 246, 252, 0.12);
+  color: #ffffff;
+}
+
+.primary-btn:hover {
+  background: #2ea043;
+}
+
+.danger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(248, 81, 73, 0.4);
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.danger-btn:hover {
+  background: #da3633;
+}
+
+.small-btn {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.view-switcher {
+  display: inline-flex;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.view-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.view-btn:hover {
+  color: var(--text-primary);
+}
+
+.view-btn.active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+/* ===== Main Workspace ===== */
+.workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: 210px;
+  max-width: 320px;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.workspace.sidebar-collapsed .sidebar {
+  display: none;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px 8px;
+}
+
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.count-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-right: auto;
+}
+
+.sidebar-search {
+  position: relative;
+  padding: 0 10px 8px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 19px;
+  top: 8px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.sidebar-search input {
+  width: 100%;
+  height: 30px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 10px 0 30px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.sidebar-search input:focus {
+  border-color: var(--accent);
+}
+
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 8px 12px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.note-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.note-item:hover {
+  background: var(--bg-elevated);
+}
+
+.note-item.active {
+  background: var(--accent-soft);
+  border-color: rgba(88, 166, 255, 0.35);
+}
+
+.note-item-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.note-item-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-item.active .note-item-title {
+  color: var(--accent-hover);
+}
+
+.note-item-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-family: var(--font-mono);
+}
+
+.note-item-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.note-item:hover .note-item-actions,
+.note-item.active .note-item-actions,
+.note-item:focus-within .note-item-actions {
+  opacity: 1;
+}
+
+.mini-action-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.mini-action-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.mini-action-btn.delete:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.sidebar-empty {
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.sidebar-footer {
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ===== Editor & Preview Panes ===== */
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  background: var(--bg-canvas);
+}
+
+.pane-header {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 12px;
+  background: #11161d;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.pane-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.snippet-toolbar,
+.preview-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.snippet-btn {
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.snippet-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+  border-color: #484f58;
+}
+
+.snippet-btn.accent {
+  color: #e3b341;
+  border-color: rgba(210, 153, 34, 0.45);
+  background: rgba(210, 153, 34, 0.12);
+}
+
+.snippet-btn.accent:hover {
+  background: rgba(210, 153, 34, 0.24);
+}
+
+.snippet-btn.toggle-active {
+  color: var(--accent);
+  border-color: rgba(88, 166, 255, 0.45);
+  background: var(--accent-soft);
+}
+
+.editor-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+.editor-highlight,
+.editor-textarea {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 18px 20px;
+  border: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  tab-size: 2;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.editor-highlight {
+  z-index: 1;
+  pointer-events: none;
+  color: #c9d1d9;
+  background: var(--bg-canvas);
+}
+
+.editor-highlight code {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+.editor-textarea {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: #58a6ff;
+  -webkit-text-fill-color: transparent;
+}
+
+.editor-textarea::selection {
+  background: rgba(88, 166, 255, 0.32);
+  color: transparent;
+}
+
+.editor-textarea::placeholder {
+  color: var(--text-muted);
+  -webkit-text-fill-color: var(--text-muted);
+}
+
+/* Editor Syntax Highlight Tokens */
+.tok-heading { color: #79c0ff; font-weight: 700; }
+.tok-bold { color: #ffa657; }
+.tok-italic { color: #d2a8ff; }
+.tok-inline-code { color: #ff7b72; background: rgba(110, 118, 129, 0.22); border-radius: 3px; }
+.tok-fence { color: #8b949e; }
+.tok-fence-lang { color: #d2a8ff; font-weight: 600; }
+.tok-fence-special { color: #3fb950; font-weight: 600; }
+.tok-code-line { color: #e6edf3; }
+.tok-ann { background: rgba(210, 153, 34, 0.16); border-radius: 3px; }
+.tok-ann-delim { color: #d29922; font-weight: 700; }
+.tok-ann-desc { color: #e3b341; }
+.tok-link { color: #7ee787; }
+.tok-url { color: #58a6ff; }
+.tok-quote { color: #8b949e; }
+.tok-list { color: #79c0ff; }
+.tok-pipe { color: #6e7681; }
+.tok-hr { color: #484f58; }
+.tok-kw { color: #ff7b72; }
+.tok-str { color: #a5d6ff; }
+.tok-num { color: #79c0ff; }
+.tok-cmt { color: #8b949e; }
+.tok-tag { color: #7ee787; }
+.tok-prop { color: #d2a8ff; }
+
+.pane-footer {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 14px;
+  background: #11161d;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+
+.mono-muted {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.pane-resizer {
+  width: 5px;
+  background: var(--border-subtle);
+  cursor: col-resize;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.pane-resizer:hover,
+.pane-resizer.dragging {
+  background: var(--accent);
+}
+
+.preview-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+/* Quick Add Block Toolbar in Live Preview */
+.preview-add-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #0f141b;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.preview-add-bar.hidden {
+  display: none;
+}
+
+.add-bar-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.pv-add-btn {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px dashed #3d444d;
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+
+.pv-add-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+}
+
+/* View Mode Toggling */
+.workspace.view-edit .preview-pane,
+.workspace.view-edit .pane-resizer {
+  display: none;
+}
+
+.workspace.view-preview .editor-pane,
+.workspace.view-preview .pane-resizer {
+  display: none;
+}
+
+/* ===== Preview Markdown Body & Interactive Blocks ===== */
+.preview-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 30px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pv-block {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.visual-edit-active .pv-block {
+  cursor: pointer;
+}
+
+.visual-edit-active .pv-block:hover {
+  border-color: rgba(88, 166, 255, 0.35);
+  background: rgba(88, 166, 255, 0.03);
+}
+
+.visual-edit-active .pv-block.selected {
+  border-color: var(--accent);
+  background: rgba(88, 166, 255, 0.06);
+}
+
+.pv-block-toolbar {
+  display: none;
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  z-index: 6;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 4px;
+  gap: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.visual-edit-active .pv-block:hover .pv-block-toolbar,
+.visual-edit-active .pv-block.selected .pv-block-toolbar {
+  display: flex;
+  align-items: center;
+}
+
+.pv-block-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  padding: 0 5px;
+  text-transform: uppercase;
+}
+
+.pv-tb-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pv-tb-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.pv-tb-btn.danger:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ===== Properties Table Panel ===== */
+.properties-panel {
+  height: 245px;
+  min-height: 165px;
+  max-height: 46vh;
+  background: var(--bg-panel);
+  border-top: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.properties-panel.hidden {
+  display: none;
+}
+
+.properties-header {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #11161d;
+  border-bottom: 1px solid var(--border);
+}
+
+.properties-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-hover);
+  letter-spacing: 0.02em;
+}
+
+.properties-table-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.props-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.props-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #1a2029;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+}
+
+.props-table tbody th.prop-key {
+  width: 118px;
+  background: #131820;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-align: left;
+  vertical-align: top;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.props-table tbody td.prop-val {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  vertical-align: top;
+}
+
+.prop-hint-cell {
+  padding: 9px 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.prop-input,
+.prop-select,
+.prop-textarea {
+  width: 100%;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.prop-input:focus,
+.prop-select:focus,
+.prop-textarea:focus {
+  border-color: var(--accent);
+}
+
+.prop-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.prop-textarea.mono,
+.prop-input.mono {
+  font-family: var(--font-mono);
+}
+
+.prop-pos-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prop-type-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.prop-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.prop-mini-btn {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.prop-mini-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: #484f58;
+}
+
+.prop-mini-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.prop-mini-btn.accent {
+  color: var(--accent-hover);
+  border-color: rgba(88, 166, 255, 0.45);
+  background: var(--accent-soft);
+}
+
+.prop-mini-btn.danger {
+  color: #ff7b72;
+  border-color: rgba(248, 81, 73, 0.4);
+  background: var(--danger-soft);
+}
+
+.prop-edge-builder {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 5px;
+  align-items: center;
+}
+
+.prop-ds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.prop-ds-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.5fr auto;
+  gap: 5px;
+  align-items: center;
+}
+
+/* ===== Markdown Typography ===== */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  color: #f0f6fc;
+  font-weight: 600;
+  margin: 0.8em 0 0.45em;
+  line-height: 1.3;
+}
+
+.markdown-body h1 {
+  font-size: 1.65em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border);
+  margin-top: 0.1em;
+}
+
+.markdown-body h2 {
+  font-size: 1.3em;
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.markdown-body h3 {
+  font-size: 1.1em;
+}
+
+.markdown-body p {
+  margin: 0 0 0.55em;
+  color: #d0d7de;
+}
+
+.markdown-body a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0 0 0.6em;
+  padding-left: 1.5em;
+}
+
+.markdown-body li {
+  margin-bottom: 0.25em;
+}
+
+.markdown-body blockquote {
+  margin: 0 0 0.6em;
+  padding: 0.45em 1em;
+  border-left: 3px solid var(--accent);
+  background: rgba(88, 166, 255, 0.06);
+  color: var(--text-secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.markdown-body code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: #ff7b72;
+}
+
+.markdown-body table:not(.props-table) {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 0.8em;
+  font-size: 13px;
+}
+
+.markdown-body table:not(.props-table) th,
+.markdown-body table:not(.props-table) td {
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  text-align: left;
+}
+
+.markdown-body table:not(.props-table) th {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.markdown-body table:not(.props-table) tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.2em 0;
+}
+
+/* ===== Standard & Annotated Code Blocks ===== */
+.code-card {
+  margin: 6px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0d1117;
+}
+
+.code-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.code-card-header .lang-tag {
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.code-card-header .ann-count-tag {
+  color: #e3b341;
+  background: rgba(210, 153, 34, 0.14);
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.code-copy-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  font-size: 11px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.code-copy-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.code-card pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  background: #0d1117;
+}
+
+.code-card pre code.hljs {
+  background: transparent;
+  padding: 0;
+}
+
+.annotated-code-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(200px, 0.95fr);
+  align-items: stretch;
+}
+
+.annotated-code-col {
+  min-width: 0;
+  overflow-x: auto;
+  border-right: 1px solid var(--border);
+}
+
+.annotated-notes-col {
+  background: #12171e;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ann-col-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.code-ann-mark {
+  display: inline;
+  background: var(--ann-bg);
+  border-bottom: 2px solid var(--ann-border);
+  border-radius: 4px;
+  padding: 1px 3px;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, box-shadow 0.14s;
+}
+
+.code-ann-mark.is-highlighted {
+  background: var(--ann-active-bg);
+  border-bottom-color: var(--ann-active-border);
+  box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.28);
+}
+
+.code-ann-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+  border-radius: 999px;
+  background: var(--ann-border);
+  color: #0d1117;
+}
+
+.code-ann-mark.is-highlighted .code-ann-badge {
+  background: var(--accent);
+}
+
+.ann-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  font-size: 12.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, transform 0.12s;
+}
+
+.ann-card.is-highlighted {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateX(2px);
+}
+
+.ann-card-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: var(--ann-border);
+  color: #0d1117;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ann-card.is-highlighted .ann-card-num {
+  background: var(--accent);
+}
+
+.ann-card-text {
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* ===== Widgets ===== */
+.widget-card {
+  margin: 6px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-panel);
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.widget-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.html-preview-frame {
+  width: 100%;
+  height: 200px;
+  border: none;
+  display: block;
+  background: #ffffff;
+}
+
+.mermaid-body {
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  background: #0d1117;
+}
+
+.mermaid-body svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.chart-body {
+  padding: 12px 16px 14px;
+  background: #0d1117;
+}
+
+.chart-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  height: 250px;
+  width: 100%;
+}
+
+.render-error {
+  padding: 12px 14px;
+  background: var(--danger-soft);
+  color: #ffa198;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+/* ===== Modal ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 4, 9, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.modal-body {
+  padding: 16px;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.modal-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.modal-input:focus {
+  border-color: var(--accent);
+}
+
+.export-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.export-check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.export-check-item input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: #11161d;
+}
+
+/* ===== Toast ===== */
+.toast-container {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 150;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  animation: toast-in 0.18s ease;
+}
+
+.toast.success {
+  border-left-color: var(--success);
+}
+
+.toast.error {
+  border-left-color: var(--danger);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
+  .annotated-code-grid {
+    grid-template-columns: 1fr;
+  }
+  .annotated-code-col {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .btn-label {
+    display: none;
+  }
+  .prop-edge-builder {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 30;
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.55);
+  }
+  .brand-name,
+  .save-status,
+  .preview-meta {
+    display: none;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-toggle-sidebar" class="icon-btn" type="button" data-i18n-title="toggleSidebar" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+        <div class="brand">
+          <span class="brand-mark">&lt;/&gt;</span>
+          <span class="brand-name" data-i18n="appName">Coder Notes</span>
+        </div>
+        <div class="active-title-wrap">
+          <input id="note-title-input" class="title-input" type="text" maxlength="120" data-i18n-placeholder="noteTitlePlaceholder" aria-label="Note title" />
+          <span id="save-status" class="save-status"></span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="view-switcher" role="group" aria-label="View mode">
+          <button class="view-btn" data-view="edit" type="button" data-i18n="viewEdit">編輯</button>
+          <button class="view-btn active" data-view="split" type="button" data-i18n="viewSplit">雙欄</button>
+          <button class="view-btn" data-view="preview" type="button" data-i18n="viewPreview">預覽</button>
+        </div>
+
+        <button id="btn-export-single" class="toolbar-btn" type="button" data-i18n-title="exportSingleTitle">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-label" data-i18n="exportSingle">.codemd</span>
+        </button>
+
+        <button id="btn-export-multi" class="toolbar-btn" type="button" data-i18n-title="exportMultiTitle">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span class="btn-label" data-i18n="exportZip">ZIP</span>
+        </button>
+
+        <button id="btn-import" class="toolbar-btn" type="button" data-i18n-title="importTitle">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="btn-label" data-i18n="importBtn">匯入</span>
+        </button>
+        <input id="file-import-input" type="file" accept=".codemd,.md,.txt,.zip" multiple hidden />
+
+        <button id="btn-lang-toggle" class="lang-btn" type="button" data-i18n-title="switchLangTitle">
+          <span id="lang-label">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Workspace -->
+    <div id="workspace" class="workspace view-split">
+      <!-- Sidebar: Notes List -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title" data-i18n="notesHeader">筆記列表</span>
+          <span id="note-count" class="count-badge">0</span>
+          <button id="btn-new-note" class="primary-btn small-btn" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="newNote">新增</span>
+          </button>
+        </div>
+
+        <div class="sidebar-search">
+          <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="text" data-i18n-placeholder="searchPlaceholder" aria-label="Search notes" />
+        </div>
+
+        <ul id="note-list" class="note-list" role="listbox" aria-label="Notes"></ul>
+
+        <div class="sidebar-footer">
+          <span data-i18n="localStorageHint">資料已自動儲存於瀏覽器 localStorage</span>
+        </div>
+      </aside>
+
+      <!-- Editor Pane -->
+      <section id="editor-pane" class="pane editor-pane">
+        <div class="pane-header">
+          <span class="pane-label" data-i18n="editorLabel">Markdown 編輯器</span>
+          <div class="snippet-toolbar" role="toolbar" aria-label="Insert syntax">
+            <button class="snippet-btn" type="button" data-insert="heading" data-i18n-title="tipHeading">H2</button>
+            <button class="snippet-btn" type="button" data-insert="bold" data-i18n-title="tipBold"><strong>B</strong></button>
+            <button class="snippet-btn" type="button" data-insert="table" data-i18n-title="tipTable" data-i18n="btnTable">表格</button>
+            <button class="snippet-btn accent" type="button" data-insert="annotated" data-i18n-title="tipAnnotated" data-i18n="btnAnnotated">註解程式碼</button>
+            <button class="snippet-btn" type="button" data-insert="html-preview" data-i18n-title="tipHtmlPreview">HTML</button>
+            <button class="snippet-btn" type="button" data-insert="mermaid" data-i18n-title="tipMermaid">Mermaid</button>
+            <button class="snippet-btn" type="button" data-insert="chart" data-i18n-title="tipChart">Chart</button>
+          </div>
+        </div>
+        <div class="editor-stage">
+          <pre id="editor-highlight" class="editor-highlight" aria-hidden="true"><code id="editor-highlight-code"></code></pre>
+          <textarea id="markdown-editor" class="editor-textarea" spellcheck="false" data-i18n-placeholder="editorPlaceholder" aria-label="Markdown editor"></textarea>
+        </div>
+        <div class="pane-footer">
+          <span id="editor-stats" class="mono-muted">0 lines · 0 chars</span>
+          <span class="mono-muted" data-i18n="annotationSyntaxHint">語法：[[程式碼|說明]]</span>
+        </div>
+      </section>
+
+      <!-- Resizable Divider -->
+      <div id="pane-resizer" class="pane-resizer" role="separator" aria-orientation="vertical" aria-label="Resize panes"></div>
+
+      <!-- Preview Pane with Visual Edit Mode & Properties Table -->
+      <section id="preview-pane" class="pane preview-pane">
+        <div class="pane-header">
+          <span class="pane-label" data-i18n="previewLabel">即時預覽</span>
+          <div class="preview-header-actions">
+            <button id="btn-toggle-visual-edit" class="snippet-btn toggle-active" type="button" data-i18n="visualEditBtn">視覺編輯</button>
+            <button id="btn-toggle-props" class="snippet-btn toggle-active" type="button" data-i18n="propsTableBtn">屬性表</button>
+            <div class="preview-meta">
+              <span class="status-dot"></span>
+              <span data-i18n="liveBadge">同步渲染</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Add Block Toolbar inside Live Preview -->
+        <div id="preview-add-bar" class="preview-add-bar">
+          <span class="add-bar-label" data-i18n="addBlockLabel">新增區塊：</span>
+          <button class="pv-add-btn" type="button" data-pv-add="text">+ <span data-i18n="addTextBtn">文字</span></button>
+          <button class="pv-add-btn" type="button" data-pv-add="html-preview">+ HTML</button>
+          <button class="pv-add-btn" type="button" data-pv-add="mermaid">+ Mermaid</button>
+          <button class="pv-add-btn" type="button" data-pv-add="chart">+ Chart</button>
+          <button class="pv-add-btn" type="button" data-pv-add="code">+ <span data-i18n="addCodeBtn">程式碼</span></button>
+        </div>
+
+        <!-- Interactive Live Preview Blocks Area -->
+        <div id="preview-content" class="preview-content markdown-body visual-edit-active"></div>
+
+        <!-- Properties Table Inspector Panel -->
+        <div id="properties-panel" class="properties-panel">
+          <div class="properties-header">
+            <span class="properties-title" data-i18n="propsPanelTitle">屬性表格 (Properties Table)</span>
+            <button id="btn-close-props" class="mini-action-btn" type="button" data-i18n-title="closePropsTitle" aria-label="Close properties panel">×</button>
+          </div>
+          <div id="properties-table-wrap" class="properties-table-wrap"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Rename / Delete / Multi-Export Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- CDN Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- App Modules -->
+  <script>
+/* Bilingual i18n dictionary (Traditional Chinese & English) */
+(function () {
+  const STRINGS = {
+    'zh-TW': {
+      appName: 'Coder Notes',
+      toggleSidebar: '切換筆記列表',
+      noteTitlePlaceholder: '輸入筆記標題…',
+      viewEdit: '編輯',
+      viewSplit: '雙欄',
+      viewPreview: '預覽',
+      exportSingle: '.codemd',
+      exportSingleTitle: '匯出目前筆記 (.codemd)',
+      exportZip: 'ZIP',
+      exportMultiTitle: '批次匯出多篇筆記 (.zip)',
+      importBtn: '匯入',
+      importTitle: '匯入 .codemd 或 .zip 檔案',
+      switchLangTitle: 'Switch to English',
+      notesHeader: '筆記列表',
+      newNote: '新增',
+      searchPlaceholder: '搜尋筆記標題或內容…',
+      localStorageHint: '資料已自動儲存於瀏覽器 localStorage',
+      editorLabel: 'Markdown 編輯器',
+      previewLabel: '即時預覽',
+      liveBadge: '同步渲染',
+      editorPlaceholder: '開始撰寫 Markdown 筆記…',
+      annotationSyntaxHint: '註解語法：[[程式碼|說明]]',
+      btnTable: '表格',
+      btnAnnotated: '註解程式碼',
+      tipHeading: '插入標題',
+      tipBold: '插入粗體',
+      tipTable: '插入表格',
+      tipAnnotated: '插入含 [[程式碼|說明]] 註解的程式碼區塊',
+      tipHtmlPreview: '插入 HTML 即時預覽區塊',
+      tipMermaid: '插入 Mermaid 流程圖',
+      tipChart: '插入 Chart.js JSON 圖表',
+      saved: '已儲存',
+      noMatches: '找不到符合條件的筆記',
+      untitled: '未命名筆記',
+      renameNote: '重新命名',
+      deleteNote: '刪除筆記',
+      deleteConfirmMsg: '確定要刪除「{title}」嗎？此操作無法復原。',
+      cancel: '取消',
+      confirm: '確認',
+      save: '儲存',
+      deleteBtn: '刪除',
+      exportZipModalTitle: '匯出多篇筆記為 ZIP',
+      selectAll: '全選 / 取消全選',
+      exportSelected: '匯出選取項目 ({count})',
+      noNotesSelected: '請至少選取一篇筆記。',
+      exportedSingle: '已匯出 {name}',
+      exportedZip: '已打包匯出 {count} 篇筆記 (.zip)',
+      importedCount: '成功匯入 {count} 篇筆記',
+      importEmpty: '找不到可匯入的 .codemd / .md / .txt 檔案',
+      importError: '匯入失敗：{msg}',
+      annotationsTitle: '註解說明',
+      annotationsCount: '{count} 則註解',
+      copyCode: '複製',
+      copiedCode: '已複製',
+      htmlPreviewLabel: 'HTML 即時預覽',
+      sandboxBadge: 'sandbox 隔離',
+      mermaidLabel: 'Mermaid 圖表',
+      chartLabel: 'Chart.js 資料圖表',
+      mermaidError: 'Mermaid 語法錯誤：',
+      chartError: 'Chart.js JSON 解析錯誤：',
+      statsFormat: '{lines} 行 · {chars} 字元',
+      noteCreated: '已新增筆記',
+      noteRenamed: '已更新標題',
+      noteDeleted: '已刪除筆記',
+      lastUpdated: '更新於 {time}',
+      emptyPreview: '在左側輸入 Markdown，這裡會即時顯示預覽結果。',
+      visualEditBtn: '視覺編輯',
+      propsTableBtn: '屬性表',
+      addBlockLabel: '新增區塊：',
+      addTextBtn: '文字',
+      addCodeBtn: '程式碼',
+      propsPanelTitle: '屬性表格 (Properties Table)',
+      closePropsTitle: '隱藏屬性表格',
+      propColProperty: '屬性 (Property)',
+      propColValue: '內容 / 設定 (Value)',
+      propNoteTitle: '筆記標題',
+      propTotalBlocks: '區塊總數',
+      propAnnotations: '註解數量',
+      propVisualBlocks: '視覺區塊',
+      propQuickAdd: '快速新增',
+      propSelectHint: '點選上方預覽區的任一區塊，即可在這裡直接編輯文字、圖表、流程圖或 HTML。',
+      propBlock: '選取區塊',
+      propOverview: '總覽',
+      propFormat: '格式',
+      propContent: '內容文字',
+      textStylePlain: '一般段落',
+      textStyleQuote: '引用區塊',
+      textStyleBullet: '項目清單',
+      propLanguage: '語言標籤',
+      propCode: '程式碼',
+      propTemplates: '快速範本',
+      propHtmlSource: 'HTML 原始碼',
+      propDiagramType: '圖表方向',
+      propAddEdge: '新增連線',
+      edgeFrom: '起點 (如 B)',
+      edgeLabel: '標籤 (選填)',
+      edgeTo: '終點 (如 D)',
+      addEdgeBtn: '加入',
+      propMermaidSource: 'Mermaid 語法',
+      propChartType: '圖表類型',
+      propChartTitle: '圖表標題',
+      propLabels: '標籤 (逗號分隔)',
+      propDatasets: '資料數列',
+      addSeriesBtn: '新增數列',
+      propJson: 'Chart JSON',
+      blockAdded: '已新增區塊',
+      blockDeleted: '已刪除區塊',
+      defaultNoteTitle1: '歡迎使用 Coder Notes（功能示範）',
+      defaultNoteTitle2: 'Python 快速排序與註解範例',
+      defaultNoteContent1: `# 歡迎使用 Coder Notes
+
+這是一個純前端、無後端的程式設計師筆記工具，支援 **Markdown**、**語法高亮**、**雙向連動程式碼註解**、**HTML 預覽**、**Mermaid 流程圖** 與 **Chart.js 資料圖表**。所有資料都會自動保存在瀏覽器的 \`localStorage\` 中。
+
+## 1. 自訂程式碼註解語法
+
+在程式碼區塊內使用 \`[[程式碼片段|說明文字]]\`，右側會自動產生對應編號的註解欄。將滑鼠移到高亮片段或說明卡片上試試看雙向連動！
+
+\`\`\`cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+  int a, b;
+  [[cin >> a >> b;|讀取使用者輸入的兩個整數]]
+  [[cout << a + b << endl;|計算並輸出兩數相加的結果]]
+  return 0;
+}
+\`\`\`
+
+## 2. HTML 即時預覽（iframe sandbox）
+
+使用 \`html-preview\` 語言標籤，預覽區會直接渲染隔離後的執行結果：
+
+\`\`\`html-preview
+<div style="font-family: system-ui; padding: 20px; text-align: center; background: #f6f8fa; border-radius: 10px;">
+  <h2 style="margin: 0 0 10px; color: #0969da;">Hello Coder Notes!</h2>
+  <p style="margin: 0 0 14px; color: #57606a;">這是一個隔離在 sandbox iframe 中的互動區塊</p>
+  <button id="demo-btn" style="padding: 8px 16px; border: none; border-radius: 6px; background: #238636; color: #fff; cursor: pointer; font-weight: 600;">
+    點我計數：0
+  </button>
+</div>
+<script>
+  let count = 0;
+  const btn = document.getElementById('demo-btn');
+  btn.addEventListener('click', () => {
+    count++;
+    btn.textContent = '點我計數：' + count;
+  });
+<\/script>
+\`\`\`
+
+## 3. Mermaid 流程圖
+
+\`\`\`mermaid
+graph TD
+  A[撰寫 Markdown 筆記] --> B{包含自訂語法?}
+  B -->|註解程式碼| C[雙欄高亮與連動]
+  B -->|html-preview| D[iframe sandbox 渲染]
+  B -->|chart / mermaid| E[動態圖表渲染]
+\`\`\`
+
+## 4. Chart.js 資料圖表
+
+\`\`\`chart
+{
+  "type": "bar",
+  "title": "每週學習時數範例",
+  "labels": ["週一", "週二", "週三", "週四", "週五"],
+  "datasets": [
+    { "label": "演算法", "data": [2, 1.5, 3, 2, 2.5] },
+    { "label": "前端開發", "data": [1, 2.5, 1.5, 3, 2] }
+  ]
+}
+\`\`\`
+
+## 自訂語法速查表
+
+| 語言標籤 | 用途說明 |
+| --- | --- |
+| \`cpp\` / \`js\` / \`python\` 等 | 程式碼高亮，支援 \`[[程式碼|說明]]\` |
+| \`html-preview\` | 即時渲染 HTML（\`iframe sandbox\`） |
+| \`mermaid\` | 流程圖與序列圖 |
+| \`chart\` | Chart.js JSON 資料圖表 |
+`,
+      defaultNoteContent2: `# Python 快速排序筆記
+
+快速排序（Quicksort）採用 **分治法（Divide and Conquer）**，平均時間複雜度為 $O(n \\log n)$。
+
+\`\`\`python
+def quicksort(arr):
+  [[if len(arr) <= 1: return arr|終止條件：空陣列或單一元素已排序]]
+  [[pivot = arr[len(arr) // 2]|選取中間元素作為基準值 (Pivot)]]
+  left = [x for x in arr if x < pivot]
+  middle = [x for x in arr if x == pivot]
+  right = [x for x in arr if x > pivot]
+  [[return quicksort(left) + middle + quicksort(right)|遞迴排序左右子陣列並合併]]
+
+print(quicksort([3, 6, 8, 10, 1, 2, 1]))
+\`\`\`
+
+> 提示：你可以使用上方工具列的 **ZIP** 按鈕將多篇筆記一次打包成 \`.zip\` 備份。
+`
+    },
+
+    en: {
+      appName: 'Coder Notes',
+      toggleSidebar: 'Toggle notes sidebar',
+      noteTitlePlaceholder: 'Untitled note…',
+      viewEdit: 'Edit',
+      viewSplit: 'Split',
+      viewPreview: 'Preview',
+      exportSingle: '.codemd',
+      exportSingleTitle: 'Export active note (.codemd)',
+      exportZip: 'ZIP',
+      exportMultiTitle: 'Batch export notes (.zip)',
+      importBtn: 'Import',
+      importTitle: 'Import .codemd or .zip files',
+      switchLangTitle: '切換為繁體中文',
+      notesHeader: 'Notes',
+      newNote: 'New',
+      searchPlaceholder: 'Search titles or content…',
+      localStorageHint: 'Auto-saved in browser localStorage',
+      editorLabel: 'Markdown Editor',
+      previewLabel: 'Live Preview',
+      liveBadge: 'Synced',
+      editorPlaceholder: 'Start writing your Markdown note…',
+      annotationSyntaxHint: 'Syntax: [[code|note]]',
+      btnTable: 'Table',
+      btnAnnotated: 'Annotated',
+      tipHeading: 'Insert heading',
+      tipBold: 'Insert bold text',
+      tipTable: 'Insert table',
+      tipAnnotated: 'Insert code block with [[code|note]]',
+      tipHtmlPreview: 'Insert HTML live preview block',
+      tipMermaid: 'Insert Mermaid diagram',
+      tipChart: 'Insert Chart.js JSON chart',
+      saved: 'Saved',
+      noMatches: 'No matching notes found',
+      untitled: 'Untitled Note',
+      renameNote: 'Rename',
+      deleteNote: 'Delete Note',
+      deleteConfirmMsg: 'Delete "{title}"? This action cannot be undone.',
+      cancel: 'Cancel',
+      confirm: 'Confirm',
+      save: 'Save',
+      deleteBtn: 'Delete',
+      exportZipModalTitle: 'Export Notes as ZIP',
+      selectAll: 'Select / Deselect All',
+      exportSelected: 'Export Selected ({count})',
+      noNotesSelected: 'Select at least one note to export.',
+      exportedSingle: 'Exported {name}',
+      exportedZip: 'Exported {count} note(s) as .zip',
+      importedCount: 'Imported {count} note(s)',
+      importEmpty: 'No .codemd / .md / .txt files found to import',
+      importError: 'Import failed: {msg}',
+      annotationsTitle: 'Annotations',
+      annotationsCount: '{count} note(s)',
+      copyCode: 'Copy',
+      copiedCode: 'Copied',
+      htmlPreviewLabel: 'HTML Live Preview',
+      sandboxBadge: 'sandboxed',
+      mermaidLabel: 'Mermaid Diagram',
+      chartLabel: 'Chart.js Chart',
+      mermaidError: 'Mermaid syntax error: ',
+      chartError: 'Chart.js JSON error: ',
+      statsFormat: '{lines} lines · {chars} chars',
+      noteCreated: 'Note created',
+      noteRenamed: 'Title updated',
+      noteDeleted: 'Note deleted',
+      lastUpdated: 'Updated {time}',
+      emptyPreview: 'Type Markdown on the left to see the live preview here.',
+      visualEditBtn: 'Visual Edit',
+      propsTableBtn: 'Properties',
+      addBlockLabel: 'Add block:',
+      addTextBtn: 'Text',
+      addCodeBtn: 'Code',
+      propsPanelTitle: 'Properties Table',
+      closePropsTitle: 'Hide properties table',
+      propColProperty: 'Property',
+      propColValue: 'Value',
+      propNoteTitle: 'Note Title',
+      propTotalBlocks: 'Total Blocks',
+      propAnnotations: 'Annotations',
+      propVisualBlocks: 'Visual Blocks',
+      propQuickAdd: 'Quick Add',
+      propSelectHint: 'Click any block in Live Preview above to edit its text, chart, diagram, or HTML right here.',
+      propBlock: 'Block',
+      propOverview: 'Overview',
+      propFormat: 'Format',
+      propContent: 'Content',
+      textStylePlain: 'Paragraph',
+      textStyleQuote: 'Blockquote',
+      textStyleBullet: 'Bullet List',
+      propLanguage: 'Language',
+      propCode: 'Code',
+      propTemplates: 'Templates',
+      propHtmlSource: 'HTML Source',
+      propDiagramType: 'Direction',
+      propAddEdge: 'Add Edge',
+      edgeFrom: 'From (e.g. B)',
+      edgeLabel: 'Label (opt)',
+      edgeTo: 'To (e.g. D)',
+      addEdgeBtn: 'Add',
+      propMermaidSource: 'Mermaid Code',
+      propChartType: 'Chart Type',
+      propChartTitle: 'Chart Title',
+      propLabels: 'Labels (comma)',
+      propDatasets: 'Datasets',
+      addSeriesBtn: 'Add Series',
+      propJson: 'Chart JSON',
+      blockAdded: 'Block added',
+      blockDeleted: 'Block deleted',
+      defaultNoteTitle1: 'Welcome to Coder Notes (Showcase)',
+      defaultNoteTitle2: 'Python Quicksort & Annotations',
+      defaultNoteContent1: `# Welcome to Coder Notes
+
+A pure frontend, zero-backend notebook for programmers featuring **Markdown**, **syntax highlighting**, **interactive code annotations**, **HTML live preview**, **Mermaid diagrams**, and **Chart.js charts**. Everything stays saved in your browser's \`localStorage\`.
+
+## 1. Custom Code Annotation Syntax
+
+Wrap any snippet inside a fenced code block with \`[[code|explanation]]\`. Hover over a highlighted segment or its matching card on the right to see bidirectional highlighting!
+
+\`\`\`cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+  int a, b;
+  [[cin >> a >> b;|Read two integer inputs from stdin]]
+  [[cout << a + b << endl;|Compute and print their sum]]
+  return 0;
+}
+\`\`\`
+
+## 2. HTML Live Preview (iframe sandbox)
+
+Use the \`html-preview\` language tag to render isolated output directly:
+
+\`\`\`html-preview
+<div style="font-family: system-ui; padding: 20px; text-align: center; background: #f6f8fa; border-radius: 10px;">
+  <h2 style="margin: 0 0 10px; color: #0969da;">Hello Coder Notes!</h2>
+  <p style="margin: 0 0 14px; color: #57606a;">Rendered inside an isolated sandbox iframe</p>
+  <button id="demo-btn" style="padding: 8px 16px; border: none; border-radius: 6px; background: #238636; color: #fff; cursor: pointer; font-weight: 600;">
+    Clicks: 0
+  </button>
+</div>
+<script>
+  let count = 0;
+  const btn = document.getElementById('demo-btn');
+  btn.addEventListener('click', () => {
+    count++;
+    btn.textContent = 'Clicks: ' + count;
+  });
+<\/script>
+\`\`\`
+
+## 3. Mermaid Diagram
+
+\`\`\`mermaid
+graph TD
+  A[Write Markdown] --> B{Custom Fence?}
+  B -->|Annotated code| C[Side-by-side highlights]
+  B -->|html-preview| D[Sandboxed iframe]
+  B -->|chart / mermaid| E[Visual chart render]
+\`\`\`
+
+## 4. Chart.js Data Chart
+
+\`\`\`chart
+{
+  "type": "bar",
+  "title": "Weekly Study Hours",
+  "labels": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+  "datasets": [
+    { "label": "Algorithms", "data": [2, 1.5, 3, 2, 2.5] },
+    { "label": "Frontend", "data": [1, 2.5, 1.5, 3, 2] }
+  ]
+}
+\`\`\`
+
+## Custom Syntax Reference
+
+| Fence Tag | Purpose |
+| --- | --- |
+| \`cpp\` / \`js\` / \`python\` | Highlighted code with \`[[code|explanation]]\` |
+| \`html-preview\` | Live HTML rendering (\`iframe sandbox\`) |
+| \`mermaid\` | Flowcharts and sequence diagrams |
+| \`chart\` | Chart.js JSON charts |
+`,
+      defaultNoteContent2: `# Python Quicksort Notes
+
+Quicksort uses a **divide-and-conquer** strategy with average time complexity of $O(n \\log n)$.
+
+\`\`\`python
+def quicksort(arr):
+  [[if len(arr) <= 1: return arr|Base case: 0 or 1 element is already sorted]]
+  [[pivot = arr[len(arr) // 2]|Pick the middle element as pivot]]
+  left = [x for x in arr if x < pivot]
+  middle = [x for x in arr if x == pivot]
+  right = [x for x in arr if x > pivot]
+  [[return quicksort(left) + middle + quicksort(right)|Recursively sort and merge partitions]]
+
+print(quicksort([3, 6, 8, 10, 1, 2, 1]))
+\`\`\`
+
+> Tip: Use the **ZIP** button in the top bar to bundle multiple notes into a \`.zip\` archive.
+`
+    }
+  };
+
+  let currentLang = 'en';
+
+  function detectBrowserLang() {
+    const navLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh-TW' : 'en';
+  }
+
+  function setLanguage(lang) {
+    currentLang = STRINGS[lang] ? lang : 'en';
+    document.documentElement.lang = currentLang;
+  }
+
+  function getLanguage() {
+    return currentLang;
+  }
+
+  function t(key, vars) {
+    const dict = STRINGS[currentLang] || STRINGS.en;
+    let text = dict[key] !== undefined ? dict[key] : (STRINGS.en[key] || key);
+    if (vars) {
+      Object.keys(vars).forEach((k) => {
+        text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k]));
+      });
+    }
+    return text;
+  }
+
+  function applyDomTranslations(root) {
+    const scope = root || document;
+    scope.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    scope.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    scope.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+    });
+    const langLabel = document.getElementById('lang-label');
+    if (langLabel) {
+      langLabel.textContent = currentLang === 'zh-TW' ? 'EN' : '繁中';
+    }
+  }
+
+  window.CoderI18n = {
+    detectBrowserLang,
+    setLanguage,
+    getLanguage,
+    t,
+    applyDomTranslations
+  };
+})();
+
+</script>
+  <script>
+/* localStorage persistence wrapped safely in try/catch */
+(function () {
+  const STORAGE_KEY = 'coder_notes_app_v1';
+
+  function generateId() {
+    return 'note_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function createSeedNotes(i18n) {
+    const now = Date.now();
+    return [
+      {
+        id: generateId(),
+        title: i18n.t('defaultNoteTitle1'),
+        content: i18n.t('defaultNoteContent1'),
+        updatedAt: now
+      },
+      {
+        id: generateId(),
+        title: i18n.t('defaultNoteTitle2'),
+        content: i18n.t('defaultNoteContent2'),
+        updatedAt: now - 60000
+      }
+    ];
+  }
+
+  function loadState(i18n) {
+    let parsed = null;
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) parsed = JSON.parse(raw);
+    } catch (_err) {
+      parsed = null;
+    }
+
+    const detectedLang = i18n.detectBrowserLang();
+    const language = (parsed && (parsed.language === 'zh-TW' || parsed.language === 'en'))
+      ? parsed.language
+      : detectedLang;
+
+    i18n.setLanguage(language);
+
+    const notes = (parsed && Array.isArray(parsed.notes) && parsed.notes.length > 0)
+      ? parsed.notes.map((n) => ({
+          id: typeof n.id === 'string' && n.id ? n.id : generateId(),
+          title: typeof n.title === 'string' ? n.title : i18n.t('untitled'),
+          content: typeof n.content === 'string' ? n.content : '',
+          updatedAt: typeof n.updatedAt === 'number' ? n.updatedAt : Date.now()
+        }))
+      : createSeedNotes(i18n);
+
+    return { notes, language };
+  }
+
+  function saveState(state) {
+    try {
+      const payload = {
+        notes: state.notes,
+        language: state.language
+      };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      return true;
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  window.CoderStorage = {
+    STORAGE_KEY,
+    generateId,
+    loadState,
+    saveState
+  };
+})();
+
+</script>
+  <script>
+/* Block Parser + Properties Table Inspector for Live Preview Editing */
+(function () {
+  function parseBlocks(markdown) {
+    const src = (markdown || '').replace(/\r\n/g, '\n');
+    const lines = src.split('\n');
+    const blocks = [];
+    let buffer = [];
+
+    function flushText() {
+      const text = buffer.join('\n').trim();
+      if (text) {
+        blocks.push({ type: 'text', raw: text, lang: '', content: text });
+      }
+      buffer = [];
+    }
+
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      const fenceMatch = line.match(/^```([^\s`]*)\s*(.*)$/);
+      if (fenceMatch) {
+        flushText();
+        const lang = (fenceMatch[1] || '').trim().toLowerCase();
+        const codeLines = [];
+        i += 1;
+        while (i < lines.length && !/^```\s*$/.test(lines[i])) {
+          codeLines.push(lines[i]);
+          i += 1;
+        }
+        if (i < lines.length) i += 1; // skip closing ```
+        const code = codeLines.join('\n');
+        let type = 'code';
+        if (lang === 'html-preview') type = 'html-preview';
+        else if (lang === 'mermaid') type = 'mermaid';
+        else if (lang === 'chart') type = 'chart';
+        blocks.push({
+          type: type,
+          lang: lang || 'text',
+          content: code
+        });
+      } else if (line.trim() === '' && buffer.length > 0) {
+        // Keep consecutive markdown text together unless separated by blank line
+        // Check if current buffer is a heading or table or paragraph -> split on blank line for crisp block editing
+        flushText();
+        i += 1;
+      } else {
+        buffer.push(line);
+        i += 1;
+      }
+    }
+    flushText();
+    return blocks;
+  }
+
+  function serializeBlock(block) {
+    if (block.type === 'text') {
+      return (block.content || '').trim();
+    }
+    const langTag = block.type === 'code'
+      ? (block.lang || 'text')
+      : block.type;
+    return '```' + langTag + '\n' + (block.content || '') + '\n```';
+  }
+
+  function serializeBlocks(blocks) {
+    return blocks
+      .map(serializeBlock)
+      .filter((s) => s.length > 0)
+      .join('\n\n') + '\n';
+  }
+
+  function getBlockStats(blocks) {
+    let annotations = 0;
+    let charts = 0;
+    let diagrams = 0;
+    let htmlBlocks = 0;
+    blocks.forEach((b) => {
+      if (b.type === 'code') {
+        const matches = (b.content || '').match(/\[\[[\s\S]*?\|[\s\S]*?\]\]/g);
+        if (matches) annotations += matches.length;
+      } else if (b.type === 'chart') {
+        charts += 1;
+      } else if (b.type === 'mermaid') {
+        diagrams += 1;
+      } else if (b.type === 'html-preview') {
+        htmlBlocks += 1;
+      }
+    });
+    return { total: blocks.length, annotations, charts, diagrams, htmlBlocks };
+  }
+
+  function getNewBlockTemplate(kind, lang) {
+    const isZh = lang === 'zh-TW';
+    if (kind === 'text') {
+      return {
+        type: 'text',
+        lang: '',
+        content: isZh ? '## 新段落標題\n在這裡點擊即可直接編輯文字內容。' : '## New Section\nClick here to edit text directly in preview.'
+      };
+    }
+    if (kind === 'html-preview') {
+      return {
+        type: 'html-preview',
+        lang: 'html-preview',
+        content: isZh
+          ? '<div style="font-family:system-ui;padding:18px;border-radius:10px;background:#f6f8fa;color:#24292f;text-align:center;">\n  <h3 style="margin:0 0 8px;color:#0969da;">HTML 即時互動區塊</h3>\n  <p style="margin:0 0 12px;color:#57606a;">從右側屬性表修改 HTML，立即更新畫面</p>\n  <button onclick="this.textContent=\'已觸發點擊！\'" style="padding:7px 14px;border:none;border-radius:6px;background:#238636;color:#fff;cursor:pointer;font-weight:600;">點我測試</button>\n</div>'
+          : '<div style="font-family:system-ui;padding:18px;border-radius:10px;background:#f6f8fa;color:#24292f;text-align:center;">\n  <h3 style="margin:0 0 8px;color:#0969da;">Live HTML Block</h3>\n  <p style="margin:0 0 12px;color:#57606a;">Edit this HTML in the Properties Table</p>\n  <button onclick="this.textContent=\'Clicked!\'" style="padding:7px 14px;border:none;border-radius:6px;background:#238636;color:#fff;cursor:pointer;font-weight:600;">Test Click</button>\n</div>'
+      };
+    }
+    if (kind === 'mermaid') {
+      return {
+        type: 'mermaid',
+        lang: 'mermaid',
+        content: isZh
+          ? 'graph TD\n  A[開始] --> B{判斷條件}\n  B -->|是| C[處理資料]\n  B -->|否| D[結束]'
+          : 'graph TD\n  A[Start] --> B{Check}\n  B -->|Yes| C[Process]\n  B -->|No| D[End]'
+      };
+    }
+    if (kind === 'chart') {
+      const obj = isZh
+        ? {
+            type: 'bar',
+            title: '新資料圖表',
+            labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+            datasets: [{ label: '數值', data: [12, 19, 15, 24] }]
+          }
+        : {
+            type: 'bar',
+            title: 'New Data Chart',
+            labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+            datasets: [{ label: 'Series A', data: [12, 19, 15, 24] }]
+          };
+      return {
+        type: 'chart',
+        lang: 'chart',
+        content: JSON.stringify(obj, null, 2)
+      };
+    }
+    return {
+      type: 'code',
+      lang: 'js',
+      content: isZh
+        ? 'function sum(a, b) {\n  [[return a + b;|回傳兩數相加結果]]\n}'
+        : 'function sum(a, b) {\n  [[return a + b;|Return sum of two numbers]]\n}'
+    };
+  }
+
+  function makeRow(label, controlEl) {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.className = 'prop-key';
+    th.textContent = label;
+    const td = document.createElement('td');
+    td.className = 'prop-val';
+    if (typeof controlEl === 'string') {
+      td.textContent = controlEl;
+    } else {
+      td.appendChild(controlEl);
+    }
+    tr.appendChild(th);
+    tr.appendChild(td);
+    return tr;
+  }
+
+  function renderPropertiesTable(options) {
+    const {
+      container,
+      note,
+      blocks,
+      selectedIndex,
+      i18n,
+      onUpdateNoteTitle,
+      onUpdateBlock,
+      onMoveBlock,
+      onDeleteBlock,
+      onAddBlock,
+      onClearSelection
+    } = options;
+
+    container.innerHTML = '';
+
+    const table = document.createElement('table');
+    table.className = 'props-table';
+    const thead = document.createElement('thead');
+    const htr = document.createElement('tr');
+    const h1 = document.createElement('th');
+    h1.textContent = i18n.t('propColProperty');
+    const h2 = document.createElement('th');
+    h2.textContent = i18n.t('propColValue');
+    htr.appendChild(h1);
+    htr.appendChild(h2);
+    thead.appendChild(htr);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    const block = (selectedIndex !== null && selectedIndex >= 0 && selectedIndex < blocks.length)
+      ? blocks[selectedIndex]
+      : null;
+
+    if (!block) {
+      // Note-level summary properties table
+      const titleInput = document.createElement('input');
+      titleInput.type = 'text';
+      titleInput.className = 'prop-input';
+      titleInput.value = note ? note.title : '';
+      titleInput.addEventListener('input', () => onUpdateNoteTitle(titleInput.value));
+      tbody.appendChild(makeRow(i18n.t('propNoteTitle'), titleInput));
+
+      const stats = getBlockStats(blocks);
+      tbody.appendChild(makeRow(i18n.t('propTotalBlocks'), String(stats.total)));
+      tbody.appendChild(makeRow(i18n.t('propAnnotations'), String(stats.annotations)));
+      tbody.appendChild(makeRow(i18n.t('propVisualBlocks'), stats.charts + ' Chart · ' + stats.diagrams + ' Mermaid · ' + stats.htmlBlocks + ' HTML'));
+
+      const addWrap = document.createElement('div');
+      addWrap.className = 'prop-btn-group';
+      [
+        ['text', i18n.t('addTextBtn')],
+        ['html-preview', 'HTML'],
+        ['mermaid', 'Mermaid'],
+        ['chart', 'Chart'],
+        ['code', i18n.t('addCodeBtn')]
+      ].forEach(([kind, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'prop-mini-btn';
+        b.textContent = '+ ' + label;
+        b.addEventListener('click', () => onAddBlock(kind));
+        addWrap.appendChild(b);
+      });
+      tbody.appendChild(makeRow(i18n.t('propQuickAdd'), addWrap));
+
+      const hintRow = document.createElement('tr');
+      const hintTd = document.createElement('td');
+      hintTd.colSpan = 2;
+      hintTd.className = 'prop-hint-cell';
+      hintTd.textContent = i18n.t('propSelectHint');
+      hintRow.appendChild(hintTd);
+      tbody.appendChild(hintRow);
+
+      table.appendChild(tbody);
+      container.appendChild(table);
+      return;
+    }
+
+    // Selected Block Header Actions
+    const posWrap = document.createElement('div');
+    posWrap.className = 'prop-pos-wrap';
+    const badge = document.createElement('span');
+    badge.className = 'prop-type-badge';
+    badge.textContent = '#' + (selectedIndex + 1) + ' · ' + block.type;
+    posWrap.appendChild(badge);
+
+    const actionsWrap = document.createElement('div');
+    actionsWrap.className = 'prop-btn-group';
+    const upBtn = document.createElement('button');
+    upBtn.type = 'button';
+    upBtn.className = 'prop-mini-btn';
+    upBtn.textContent = '↑';
+    upBtn.disabled = selectedIndex === 0;
+    upBtn.addEventListener('click', () => onMoveBlock(selectedIndex, -1));
+
+    const downBtn = document.createElement('button');
+    downBtn.type = 'button';
+    downBtn.className = 'prop-mini-btn';
+    downBtn.textContent = '↓';
+    downBtn.disabled = selectedIndex === blocks.length - 1;
+    downBtn.addEventListener('click', () => onMoveBlock(selectedIndex, 1));
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'prop-mini-btn danger';
+    delBtn.textContent = i18n.t('deleteBtn');
+    delBtn.addEventListener('click', () => onDeleteBlock(selectedIndex));
+
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'prop-mini-btn';
+    backBtn.textContent = i18n.t('propOverview');
+    backBtn.addEventListener('click', onClearSelection);
+
+    actionsWrap.appendChild(upBtn);
+    actionsWrap.appendChild(downBtn);
+    actionsWrap.appendChild(delBtn);
+    actionsWrap.appendChild(backBtn);
+    posWrap.appendChild(actionsWrap);
+    tbody.appendChild(makeRow(i18n.t('propBlock'), posWrap));
+
+    // Type-specific property rows
+    if (block.type === 'text') {
+      const styleSelect = document.createElement('select');
+      styleSelect.className = 'prop-select';
+      [
+        ['plain', i18n.t('textStylePlain')],
+        ['h1', 'H1'],
+        ['h2', 'H2'],
+        ['h3', 'H3'],
+        ['quote', i18n.t('textStyleQuote')],
+        ['bullet', i18n.t('textStyleBullet')]
+      ].forEach(([val, lbl]) => {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = lbl;
+        styleSelect.appendChild(opt);
+      });
+
+      const cur = (block.content || '').trim();
+      if (/^###\s/.test(cur)) styleSelect.value = 'h3';
+      else if (/^##\s/.test(cur)) styleSelect.value = 'h2';
+      else if (/^#\s/.test(cur)) styleSelect.value = 'h1';
+      else if (/^>\s/.test(cur)) styleSelect.value = 'quote';
+      else if (/^-\s/.test(cur)) styleSelect.value = 'bullet';
+      else styleSelect.value = 'plain';
+
+      const ta = document.createElement('textarea');
+      ta.className = 'prop-textarea';
+      ta.rows = 4;
+      ta.value = block.content || '';
+      ta.addEventListener('input', () => {
+        onUpdateBlock(selectedIndex, { content: ta.value }, false);
+      });
+
+      styleSelect.addEventListener('change', () => {
+        const stripped = (ta.value || '').replace(/^(#{1,3}|>|-)\s+/, '');
+        const prefixMap = { h1: '# ', h2: '## ', h3: '### ', quote: '> ', bullet: '- ', plain: '' };
+        const nextVal = (prefixMap[styleSelect.value] || '') + stripped;
+        ta.value = nextVal;
+        onUpdateBlock(selectedIndex, { content: nextVal }, true);
+      });
+
+      tbody.appendChild(makeRow(i18n.t('propFormat'), styleSelect));
+      tbody.appendChild(makeRow(i18n.t('propContent'), ta));
+    } else if (block.type === 'code') {
+      const langInput = document.createElement('input');
+      langInput.type = 'text';
+      langInput.className = 'prop-input';
+      langInput.value = block.lang || 'text';
+      langInput.addEventListener('input', () => {
+        onUpdateBlock(selectedIndex, { lang: langInput.value.trim() || 'text' }, false);
+      });
+
+      const ta = document.createElement('textarea');
+      ta.className = 'prop-textarea mono';
+      ta.rows = 6;
+      ta.value = block.content || '';
+      ta.addEventListener('input', () => {
+        onUpdateBlock(selectedIndex, { content: ta.value }, false);
+      });
+
+      const addAnnBtn = document.createElement('button');
+      addAnnBtn.type = 'button';
+      addAnnBtn.className = 'prop-mini-btn accent';
+      addAnnBtn.textContent = '+ [[code|note]]';
+      addAnnBtn.addEventListener('click', () => {
+        const snippet = i18n.getLanguage() === 'zh-TW'
+          ? '\n[[// 程式碼片段|說明文字]]'
+          : '\n[[// code snippet|explanation]]';
+        ta.value = (ta.value || '') + snippet;
+        onUpdateBlock(selectedIndex, { content: ta.value }, false);
+      });
+
+      tbody.appendChild(makeRow(i18n.t('propLanguage'), langInput));
+      tbody.appendChild(makeRow(i18n.t('propCode'), ta));
+      tbody.appendChild(makeRow(i18n.t('propAnnotations'), addAnnBtn));
+    } else if (block.type === 'html-preview') {
+      const ta = document.createElement('textarea');
+      ta.className = 'prop-textarea mono';
+      ta.rows = 6;
+      ta.value = block.content || '';
+      ta.addEventListener('input', () => {
+        onUpdateBlock(selectedIndex, { content: ta.value }, false);
+      });
+
+      const tplWrap = document.createElement('div');
+      tplWrap.className = 'prop-btn-group';
+      const htmlTemplates = {
+        Card: '<div style="font-family:system-ui;padding:16px;border-radius:10px;background:#ffffff;border:1px solid #d0d7de;color:#24292f;">\n  <h3 style="margin:0 0 6px;">Card Title</h3>\n  <p style="margin:0;color:#57606a;">Editable HTML card content.</p>\n</div>',
+        Counter: '<div style="font-family:system-ui;padding:18px;text-align:center;">\n  <button id="c" style="padding:8px 16px;border:none;border-radius:6px;background:#0969da;color:#fff;cursor:pointer;font-weight:600;">Count: 0</button>\n</div>\n<script>let n=0;const b=document.getElementById("c");b.onclick=()=>{n++;b.textContent="Count: "+n;};<\/script>',
+        Badge: '<div style="display:flex;gap:8px;flex-wrap:wrap;padding:18px;font-family:system-ui;">\n  <span style="background:#dafbe1;color:#1a7f37;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;">Live</span>\n  <span style="background:#ddf4ff;color:#0969da;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;">Sandboxed</span>\n</div>'
+      };
+      Object.keys(htmlTemplates).forEach((name) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'prop-mini-btn';
+        b.textContent = name;
+        b.addEventListener('click', () => {
+          ta.value = htmlTemplates[name];
+          onUpdateBlock(selectedIndex, { content: ta.value }, false);
+        });
+        tplWrap.appendChild(b);
+      });
+
+      tbody.appendChild(makeRow(i18n.t('propTemplates'), tplWrap));
+      tbody.appendChild(makeRow(i18n.t('propHtmlSource'), ta));
+    } else if (block.type === 'mermaid') {
+      const ta = document.createElement('textarea');
+      ta.className = 'prop-textarea mono';
+      ta.rows = 5;
+      ta.value = block.content || '';
+      ta.addEventListener('input', () => {
+        onUpdateBlock(selectedIndex, { content: ta.value }, false);
+      });
+
+      // Interactive graph edge builder
+      const edgeWrap = document.createElement('div');
+      edgeWrap.className = 'prop-edge-builder';
+      const fromInput = document.createElement('input');
+      fromInput.type = 'text';
+      fromInput.className = 'prop-input';
+      fromInput.placeholder = i18n.t('edgeFrom');
+      const labelInput = document.createElement('input');
+      labelInput.type = 'text';
+      labelInput.className = 'prop-input';
+      labelInput.placeholder = i18n.t('edgeLabel');
+      const toInput = document.createElement('input');
+      toInput.type = 'text';
+      toInput.className = 'prop-input';
+      toInput.placeholder = i18n.t('edgeTo');
+      const addEdgeBtn = document.createElement('button');
+      addEdgeBtn.type = 'button';
+      addEdgeBtn.className = 'prop-mini-btn accent';
+      addEdgeBtn.textContent = i18n.t('addEdgeBtn');
+      addEdgeBtn.addEventListener('click', () => {
+        const f = fromInput.value.trim() || 'C';
+        const t = toInput.value.trim() || 'D';
+        const l = labelInput.value.trim();
+        const edgeLine = l ? `  ${f} -->|${l}| ${t}` : `  ${f} --> ${t}`;
+        ta.value = (ta.value || 'graph TD').trimEnd() + '\n' + edgeLine;
+        fromInput.value = t;
+        labelInput.value = '';
+        toInput.value = '';
+        onUpdateBlock(selectedIndex, { content: ta.value }, false);
+      });
+      edgeWrap.appendChild(fromInput);
+      edgeWrap.appendChild(labelInput);
+      edgeWrap.appendChild(toInput);
+      edgeWrap.appendChild(addEdgeBtn);
+
+      const dirWrap = document.createElement('div');
+      dirWrap.className = 'prop-btn-group';
+      [
+        ['graph TD', 'TD ↓'],
+        ['graph LR', 'LR →'],
+        ['sequenceDiagram', 'Sequence']
+      ].forEach(([hdr, lbl]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'prop-mini-btn';
+        b.textContent = lbl;
+        b.addEventListener('click', () => {
+          let next;
+          if (hdr === 'sequenceDiagram') {
+            next = 'sequenceDiagram\n  User->>App: Edit\n  App-->>User: Live Update';
+          } else {
+            const existing = (ta.value || '').replace(/^graph\s+(TD|LR|RL|BT)/m, hdr);
+            next = /^graph\s+/.test(existing) ? existing : hdr + '\n  A[Start] --> B[End]';
+          }
+          ta.value = next;
+          onUpdateBlock(selectedIndex, { content: next }, false);
+        });
+        dirWrap.appendChild(b);
+      });
+
+      tbody.appendChild(makeRow(i18n.t('propDiagramType'), dirWrap));
+      tbody.appendChild(makeRow(i18n.t('propAddEdge'), edgeWrap));
+      tbody.appendChild(makeRow(i18n.t('propMermaidSource'), ta));
+    } else if (block.type === 'chart') {
+      let dataObj;
+      try {
+        dataObj = JSON.parse(block.content || '{}');
+      } catch (_err) {
+        dataObj = { type: 'bar', title: '', labels: ['A', 'B', 'C'], datasets: [{ label: 'Series 1', data: [10, 20, 15] }] };
+      }
+      if (!Array.isArray(dataObj.labels)) dataObj.labels = [];
+      if (!Array.isArray(dataObj.datasets)) dataObj.datasets = [];
+
+      const syncJson = () => {
+        rawTa.value = JSON.stringify(dataObj, null, 2);
+        onUpdateBlock(selectedIndex, { content: rawTa.value }, false);
+      };
+
+      const typeSel = document.createElement('select');
+      typeSel.className = 'prop-select';
+      ['bar', 'line', 'pie', 'doughnut', 'radar', 'polarArea'].forEach((t) => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        typeSel.appendChild(opt);
+      });
+      typeSel.value = dataObj.type || 'bar';
+      typeSel.addEventListener('change', () => {
+        dataObj.type = typeSel.value;
+        syncJson();
+      });
+
+      const titleInput = document.createElement('input');
+      titleInput.type = 'text';
+      titleInput.className = 'prop-input';
+      titleInput.value = dataObj.title || '';
+      titleInput.addEventListener('input', () => {
+        dataObj.title = titleInput.value;
+        syncJson();
+      });
+
+      const labelsInput = document.createElement('input');
+      labelsInput.type = 'text';
+      labelsInput.className = 'prop-input';
+      labelsInput.value = dataObj.labels.join(', ');
+      labelsInput.addEventListener('input', () => {
+        dataObj.labels = labelsInput.value.split(',').map((s) => s.trim()).filter((s) => s.length > 0);
+        syncJson();
+      });
+
+      const dsContainer = document.createElement('div');
+      dsContainer.className = 'prop-ds-list';
+
+      function renderDsRows() {
+        dsContainer.innerHTML = '';
+        dataObj.datasets.forEach((ds, dsIdx) => {
+          const row = document.createElement('div');
+          row.className = 'prop-ds-row';
+          const nameIn = document.createElement('input');
+          nameIn.type = 'text';
+          nameIn.className = 'prop-input';
+          nameIn.placeholder = 'Label';
+          nameIn.value = ds.label || '';
+          nameIn.addEventListener('input', () => {
+            ds.label = nameIn.value;
+            syncJson();
+          });
+
+          const valsIn = document.createElement('input');
+          valsIn.type = 'text';
+          valsIn.className = 'prop-input mono';
+          valsIn.placeholder = '1, 2, 3';
+          valsIn.value = Array.isArray(ds.data) ? ds.data.join(', ') : '';
+          valsIn.addEventListener('input', () => {
+            ds.data = valsIn.value
+              .split(',')
+              .map((v) => parseFloat(v.trim()))
+              .filter((n) => !Number.isNaN(n));
+            syncJson();
+          });
+
+          const rmBtn = document.createElement('button');
+          rmBtn.type = 'button';
+          rmBtn.className = 'prop-mini-btn danger';
+          rmBtn.textContent = '×';
+          rmBtn.addEventListener('click', () => {
+            dataObj.datasets.splice(dsIdx, 1);
+            renderDsRows();
+            syncJson();
+          });
+
+          row.appendChild(nameIn);
+          row.appendChild(valsIn);
+          row.appendChild(rmBtn);
+          dsContainer.appendChild(row);
+        });
+
+        const addDsBtn = document.createElement('button');
+        addDsBtn.type = 'button';
+        addDsBtn.className = 'prop-mini-btn accent';
+        addDsBtn.textContent = '+ ' + i18n.t('addSeriesBtn');
+        addDsBtn.addEventListener('click', () => {
+          const len = dataObj.labels.length || 3;
+          dataObj.datasets.push({
+            label: 'Series ' + (dataObj.datasets.length + 1),
+            data: Array.from({ length: len }, (_x, k) => (k + 1) * 5)
+          });
+          renderDsRows();
+          syncJson();
+        });
+        dsContainer.appendChild(addDsBtn);
+      }
+
+      const rawTa = document.createElement('textarea');
+      rawTa.className = 'prop-textarea mono';
+      rawTa.rows = 5;
+      rawTa.value = block.content || JSON.stringify(dataObj, null, 2);
+      rawTa.addEventListener('input', () => {
+        onUpdateBlock(selectedIndex, { content: rawTa.value }, false);
+      });
+
+      renderDsRows();
+
+      tbody.appendChild(makeRow(i18n.t('propChartType'), typeSel));
+      tbody.appendChild(makeRow(i18n.t('propChartTitle'), titleInput));
+      tbody.appendChild(makeRow(i18n.t('propLabels'), labelsInput));
+      tbody.appendChild(makeRow(i18n.t('propDatasets'), dsContainer));
+      tbody.appendChild(makeRow(i18n.t('propJson'), rawTa));
+    }
+
+    table.appendChild(tbody);
+    container.appendChild(table);
+  }
+
+  window.CoderInspector = {
+    parseBlocks,
+    serializeBlock,
+    serializeBlocks,
+    getNewBlockTemplate,
+    renderPropertiesTable
+  };
+})();
+
+</script>
+  <script>
+/* Markdown + Custom [[code|note]] + html-preview + Mermaid + Chart.js Renderer */
+(function () {
+  let activeCharts = [];
+  let renderSeq = 0;
+
+  const CHART_PALETTE = [
+    { bg: 'rgba(88, 166, 255, 0.55)', border: '#58a6ff' },
+    { bg: 'rgba(63, 185, 80, 0.55)', border: '#3fb950' },
+    { bg: 'rgba(210, 153, 34, 0.55)', border: '#d29922' },
+    { bg: 'rgba(188, 140, 255, 0.55)', border: '#bc8cff' },
+    { bg: 'rgba(248, 81, 73, 0.55)', border: '#f85149' },
+    { bg: 'rgba(57, 211, 83, 0.5)', border: '#39d353' }
+  ];
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function highlightCode(code, lang) {
+    if (window.hljs) {
+      try {
+        if (lang && window.hljs.getLanguage(lang)) {
+          return window.hljs.highlight(code, { language: lang, ignoreIllegals: true }).value;
+        }
+        return window.hljs.highlightAuto(code).value;
+      } catch (_err) {
+        return escapeHtml(code);
+      }
+    }
+    return escapeHtml(code);
+  }
+
+  function parseAnnotatedCode(rawCode, lang, blockId, i18n) {
+    const annotations = [];
+    const tokenPattern = /\[\[([\s\S]*?)\|([\s\S]*?)\]\]/g;
+    const processed = rawCode.replace(tokenPattern, (_match, snippet, desc) => {
+      const idx = annotations.length;
+      const placeholder = 'CNANN' + idx + 'TOKEN';
+      annotations.push({
+        id: blockId + '-' + idx,
+        num: idx + 1,
+        snippet: snippet,
+        desc: desc.trim(),
+        placeholder: placeholder
+      });
+      return placeholder;
+    });
+
+    const plainCode = rawCode.replace(tokenPattern, (_m, snippet) => snippet);
+    const displayLang = lang || 'text';
+
+    if (annotations.length === 0) {
+      const highlighted = highlightCode(rawCode, lang);
+      return (
+        '<div class="code-card">' +
+          '<div class="code-card-header">' +
+            '<span class="lang-tag">' + escapeHtml(displayLang) + '</span>' +
+            '<button type="button" class="code-copy-btn" data-copy-code="' + escapeHtml(rawCode) + '">' + escapeHtml(i18n.t('copyCode')) + '</button>' +
+          '</div>' +
+          '<pre><code class="hljs language-' + escapeHtml(displayLang) + '">' + highlighted + '</code></pre>' +
+        '</div>'
+      );
+    }
+
+    let highlightedHtml = highlightCode(processed, lang);
+    annotations.forEach((ann) => {
+      const snippetHtml = highlightCode(ann.snippet, lang);
+      const replacement =
+        '<span class="code-ann-mark" data-ann-id="' + escapeHtml(ann.id) + '" tabindex="0">' +
+          snippetHtml +
+          '<sup class="code-ann-badge">' + ann.num + '</sup>' +
+        '</span>';
+      highlightedHtml = highlightedHtml.split(ann.placeholder).join(replacement);
+    });
+
+    const notesHtml = annotations
+      .map((ann) => (
+        '<div class="ann-card" data-ann-id="' + escapeHtml(ann.id) + '" tabindex="0">' +
+          '<span class="ann-card-num">' + ann.num + '</span>' +
+          '<span class="ann-card-text">' + escapeHtml(ann.desc) + '</span>' +
+        '</div>'
+      ))
+      .join('');
+
+    return (
+      '<div class="code-card annotated">' +
+        '<div class="code-card-header">' +
+          '<div style="display:flex;align-items:center;gap:8px;">' +
+            '<span class="lang-tag">' + escapeHtml(displayLang) + '</span>' +
+            '<span class="ann-count-tag">' + escapeHtml(i18n.t('annotationsCount', { count: annotations.length })) + '</span>' +
+          '</div>' +
+          '<button type="button" class="code-copy-btn" data-copy-code="' + escapeHtml(plainCode) + '">' + escapeHtml(i18n.t('copyCode')) + '</button>' +
+        '</div>' +
+        '<div class="annotated-code-grid">' +
+          '<div class="annotated-code-col">' +
+            '<pre><code class="hljs language-' + escapeHtml(displayLang) + '">' + highlightedHtml + '</code></pre>' +
+          '</div>' +
+          '<div class="annotated-notes-col">' +
+            '<div class="ann-col-title">' + escapeHtml(i18n.t('annotationsTitle')) + '</div>' +
+            notesHtml +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function destroyCharts() {
+    activeCharts.forEach((chart) => {
+      try {
+        chart.destroy();
+      } catch (_err) {
+        // Ignore chart cleanup errors
+      }
+    });
+    activeCharts = [];
+  }
+
+  function attachAnnotationHover(container) {
+    const toggleHighlight = (annId, active) => {
+      container.querySelectorAll('[data-ann-id="' + annId + '"]').forEach((el) => {
+        el.classList.toggle('is-highlighted', active);
+      });
+    };
+
+    container.querySelectorAll('[data-ann-id]').forEach((el) => {
+      const annId = el.getAttribute('data-ann-id');
+      el.addEventListener('mouseenter', () => toggleHighlight(annId, true));
+      el.addEventListener('mouseleave', () => toggleHighlight(annId, false));
+      el.addEventListener('focus', () => toggleHighlight(annId, true));
+      el.addEventListener('blur', () => toggleHighlight(annId, false));
+    });
+  }
+
+  function attachCopyButtons(container, i18n, onToast) {
+    container.querySelectorAll('.code-copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-copy-code') || '';
+        const finish = () => {
+          btn.textContent = i18n.t('copiedCode');
+          setTimeout(() => {
+            btn.textContent = i18n.t('copyCode');
+          }, 1200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish, onToast));
+        } else {
+          fallbackCopy(text, finish, onToast);
+        }
+      });
+    });
+  }
+
+  function fallbackCopy(text, finish) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      finish();
+    } catch (_err) {
+      // ignore
+    }
+    document.body.removeChild(ta);
+  }
+
+  async function renderMermaidBlocks(container, currentSeq, i18n) {
+    if (!window.mermaid) return;
+    try {
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: 'dark',
+        securityLevel: 'strict'
+      });
+    } catch (_err) {
+      // ignore re-init warning
+    }
+
+    const targets = container.querySelectorAll('.mermaid-source');
+    for (let i = 0; i < targets.length; i++) {
+      if (currentSeq !== renderSeq) return;
+      const el = targets[i];
+      const source = el.textContent || '';
+      const id = 'cn_mermaid_' + currentSeq + '_' + i;
+      try {
+        const result = await window.mermaid.render(id, source);
+        if (currentSeq !== renderSeq) return;
+        el.innerHTML = result.svg;
+        el.classList.remove('mermaid-source');
+      } catch (err) {
+        if (currentSeq !== renderSeq) return;
+        const msg = (err && err.message) ? err.message : String(err);
+        el.innerHTML = '<div class="render-error">' + escapeHtml(i18n.t('mermaidError') + msg) + '</div>';
+      }
+    }
+  }
+
+  function renderChartBlocks(container, chartConfigs, i18n) {
+    if (!window.Chart) return;
+    chartConfigs.forEach((entry) => {
+      const wrap = container.querySelector('[data-chart-id="' + entry.id + '"]');
+      if (!wrap) return;
+      let parsed;
+      try {
+        parsed = JSON.parse(entry.raw);
+      } catch (err) {
+        wrap.innerHTML = '<div class="render-error">' + escapeHtml(i18n.t('chartError') + err.message) + '</div>';
+        return;
+      }
+
+      const type = parsed.type || 'bar';
+      const labels = Array.isArray(parsed.labels) ? parsed.labels : [];
+      const rawDatasets = Array.isArray(parsed.datasets) ? parsed.datasets : [];
+      const isRadial = type === 'pie' || type === 'doughnut' || type === 'polarArea';
+
+      const datasets = rawDatasets.map((ds, idx) => {
+        const color = CHART_PALETTE[idx % CHART_PALETTE.length];
+        if (isRadial) {
+          return Object.assign({
+            backgroundColor: labels.map((_l, li) => CHART_PALETTE[li % CHART_PALETTE.length].bg),
+            borderColor: '#0d1117',
+            borderWidth: 2
+          }, ds);
+        }
+        return Object.assign({
+          backgroundColor: color.bg,
+          borderColor: color.border,
+          borderWidth: 2,
+          tension: 0.25
+        }, ds);
+      });
+
+      const titleHtml = parsed.title
+        ? '<div class="chart-title">' + escapeHtml(parsed.title) + '</div>'
+        : '';
+
+      wrap.innerHTML = titleHtml + '<div class="chart-canvas-wrap"><canvas></canvas></div>';
+      const canvas = wrap.querySelector('canvas');
+      if (!canvas) return;
+
+      const options = Object.assign({
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: '#c9d1d9' }
+          }
+        },
+        scales: isRadial ? {} : {
+          x: {
+            ticks: { color: '#8b949e' },
+            grid: { color: 'rgba(139, 148, 158, 0.14)' }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#8b949e' },
+            grid: { color: 'rgba(139, 148, 158, 0.14)' }
+          }
+        }
+      }, parsed.options || {});
+
+      try {
+        const chart = new window.Chart(canvas.getContext('2d'), {
+          type: type,
+          data: { labels: labels, datasets: datasets },
+          options: options
+        });
+        activeCharts.push(chart);
+      } catch (err) {
+        wrap.innerHTML = '<div class="render-error">' + escapeHtml(i18n.t('chartError') + err.message) + '</div>';
+      }
+    });
+  }
+
+  function renderMarkdown(markdown, container, i18n, onToast) {
+    renderSeq += 1;
+    const currentSeq = renderSeq;
+    destroyCharts();
+
+    const text = (markdown || '').trim();
+    if (!text) {
+      container.innerHTML = '<p style="color:var(--text-muted);font-style:italic;">' + escapeHtml(i18n.t('emptyPreview')) + '</p>';
+      return;
+    }
+
+    const chartConfigs = [];
+    let codeBlockIdx = 0;
+
+    if (!window.marked) {
+      container.innerHTML = '<pre>' + escapeHtml(markdown) + '</pre>';
+      return;
+    }
+
+    const renderer = new window.marked.Renderer();
+
+    renderer.code = function (codeArg, langArg) {
+      // Compatibility for marked v12 token object or legacy (code, lang) args
+      const rawCode = (codeArg && typeof codeArg === 'object') ? (codeArg.text || '') : String(codeArg || '');
+      const rawLang = (codeArg && typeof codeArg === 'object') ? (codeArg.lang || '') : String(langArg || '');
+      const lang = rawLang.trim().split(/\s+/)[0].toLowerCase();
+      const blockId = 'b' + currentSeq + '_' + (codeBlockIdx++);
+
+      if (lang === 'html-preview') {
+        const safeSrcDoc = escapeHtml(rawCode);
+        return (
+          '<div class="widget-card">' +
+            '<div class="widget-header">' +
+              '<span>' + escapeHtml(i18n.t('htmlPreviewLabel')) + '</span>' +
+              '<span class="widget-badge">' + escapeHtml(i18n.t('sandboxBadge')) + '</span>' +
+            '</div>' +
+            '<iframe class="html-preview-frame" sandbox="allow-scripts allow-modals" srcdoc="' + safeSrcDoc + '" title="' + escapeHtml(i18n.t('htmlPreviewLabel')) + '"></iframe>' +
+          '</div>'
+        );
+      }
+
+      if (lang === 'mermaid') {
+        return (
+          '<div class="widget-card">' +
+            '<div class="widget-header">' +
+              '<span>' + escapeHtml(i18n.t('mermaidLabel')) + '</span>' +
+              '<span class="widget-badge">mermaid</span>' +
+            '</div>' +
+            '<div class="mermaid-body mermaid-source">' + escapeHtml(rawCode) + '</div>' +
+          '</div>'
+        );
+      }
+
+      if (lang === 'chart') {
+        const chartId = 'chart_' + blockId;
+        chartConfigs.push({ id: chartId, raw: rawCode });
+        return (
+          '<div class="widget-card">' +
+            '<div class="widget-header">' +
+              '<span>' + escapeHtml(i18n.t('chartLabel')) + '</span>' +
+              '<span class="widget-badge">chart.js</span>' +
+            '</div>' +
+            '<div class="chart-body" data-chart-id="' + chartId + '"></div>' +
+          '</div>'
+        );
+      }
+
+      return parseAnnotatedCode(rawCode, lang, blockId, i18n);
+    };
+
+    renderer.link = function (hrefArg, titleArg, textArg) {
+      const href = (hrefArg && typeof hrefArg === 'object') ? (hrefArg.href || '#') : (hrefArg || '#');
+      const title = (hrefArg && typeof hrefArg === 'object') ? (hrefArg.title || '') : (titleArg || '');
+      const label = (hrefArg && typeof hrefArg === 'object') ? (hrefArg.text || href) : (textArg || href);
+      const safeHref = /^https?:\/\/|^mailto:|^#/i.test(href) ? escapeHtml(href) : '#';
+      const titleAttr = title ? ' title="' + escapeHtml(title) + '"' : '';
+      return '<a href="' + safeHref + '"' + titleAttr + ' target="_blank" rel="noopener noreferrer">' + label + '</a>';
+    };
+
+    window.marked.setOptions({
+      gfm: true,
+      breaks: true
+    });
+
+    container.innerHTML = window.marked.parse(markdown, { renderer: renderer });
+
+    attachAnnotationHover(container);
+    attachCopyButtons(container, i18n, onToast);
+    renderChartBlocks(container, chartConfigs, i18n);
+    renderMermaidBlocks(container, currentSeq, i18n);
+  }
+
+  function renderBlocks(blocks, container, i18n, options) {
+    renderSeq += 1;
+    const currentSeq = renderSeq;
+    destroyCharts();
+
+    const opts = options || {};
+    const selectedIndex = opts.selectedIndex !== undefined ? opts.selectedIndex : null;
+    const onSelectBlock = opts.onSelectBlock || function () {};
+    const onMoveBlock = opts.onMoveBlock || function () {};
+    const onDeleteBlock = opts.onDeleteBlock || function () {};
+    const onToast = opts.onToast || function () {};
+
+    if (!blocks || blocks.length === 0) {
+      container.innerHTML = '<p style="color:var(--text-muted);font-style:italic;">' + escapeHtml(i18n.t('emptyPreview')) + '</p>';
+      return;
+    }
+
+    const chartConfigs = [];
+    let codeBlockIdx = 0;
+
+    function createRenderer() {
+      const renderer = new window.marked.Renderer();
+      renderer.code = function (codeArg, langArg) {
+        const rawCode = (codeArg && typeof codeArg === 'object') ? (codeArg.text || '') : String(codeArg || '');
+        const rawLang = (codeArg && typeof codeArg === 'object') ? (codeArg.lang || '') : String(langArg || '');
+        const lang = rawLang.trim().split(/\s+/)[0].toLowerCase();
+        const blockId = 'b' + currentSeq + '_' + (codeBlockIdx++);
+
+        if (lang === 'html-preview') {
+          const safeSrcDoc = escapeHtml(rawCode);
+          return (
+            '<div class="widget-card">' +
+              '<div class="widget-header">' +
+                '<span>' + escapeHtml(i18n.t('htmlPreviewLabel')) + '</span>' +
+                '<span class="widget-badge">' + escapeHtml(i18n.t('sandboxBadge')) + '</span>' +
+              '</div>' +
+              '<iframe class="html-preview-frame" sandbox="allow-scripts allow-modals" srcdoc="' + safeSrcDoc + '" title="' + escapeHtml(i18n.t('htmlPreviewLabel')) + '"></iframe>' +
+            '</div>'
+          );
+        }
+
+        if (lang === 'mermaid') {
+          return (
+            '<div class="widget-card">' +
+              '<div class="widget-header">' +
+                '<span>' + escapeHtml(i18n.t('mermaidLabel')) + '</span>' +
+                '<span class="widget-badge">mermaid</span>' +
+              '</div>' +
+              '<div class="mermaid-body mermaid-source">' + escapeHtml(rawCode) + '</div>' +
+            '</div>'
+          );
+        }
+
+        if (lang === 'chart') {
+          const chartId = 'chart_' + blockId;
+          chartConfigs.push({ id: chartId, raw: rawCode });
+          return (
+            '<div class="widget-card">' +
+              '<div class="widget-header">' +
+                '<span>' + escapeHtml(i18n.t('chartLabel')) + '</span>' +
+                '<span class="widget-badge">chart.js</span>' +
+              '</div>' +
+              '<div class="chart-body" data-chart-id="' + chartId + '"></div>' +
+            '</div>'
+          );
+        }
+
+        return parseAnnotatedCode(rawCode, lang, blockId, i18n);
+      };
+
+      renderer.link = function (hrefArg, titleArg, textArg) {
+        const href = (hrefArg && typeof hrefArg === 'object') ? (hrefArg.href || '#') : (hrefArg || '#');
+        const title = (hrefArg && typeof hrefArg === 'object') ? (hrefArg.title || '') : (titleArg || '');
+        const label = (hrefArg && typeof hrefArg === 'object') ? (hrefArg.text || href) : (textArg || href);
+        const safeHref = /^https?:\/\/|^mailto:|^#/i.test(href) ? escapeHtml(href) : '#';
+        const titleAttr = title ? ' title="' + escapeHtml(title) + '"' : '';
+        return '<a href="' + safeHref + '"' + titleAttr + ' target="_blank" rel="noopener noreferrer">' + label + '</a>';
+      };
+
+      return renderer;
+    }
+
+    container.innerHTML = '';
+
+    blocks.forEach((block, idx) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'pv-block' + (idx === selectedIndex ? ' selected' : '');
+      wrapper.setAttribute('data-block-index', String(idx));
+
+      const tb = document.createElement('div');
+      tb.className = 'pv-block-toolbar';
+      const tag = document.createElement('span');
+      tag.className = 'pv-block-tag';
+      tag.textContent = block.type === 'code' ? (block.lang || 'code') : block.type;
+      tb.appendChild(tag);
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'pv-tb-btn';
+      upBtn.textContent = '↑';
+      upBtn.disabled = idx === 0;
+      upBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        onMoveBlock(idx, -1);
+      });
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'pv-tb-btn';
+      downBtn.textContent = '↓';
+      downBtn.disabled = idx === blocks.length - 1;
+      downBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        onMoveBlock(idx, 1);
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'pv-tb-btn danger';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        onDeleteBlock(idx);
+      });
+
+      tb.appendChild(upBtn);
+      tb.appendChild(downBtn);
+      tb.appendChild(delBtn);
+
+      const inner = document.createElement('div');
+      const md = block.type === 'text'
+        ? (block.content || '')
+        : '```' + (block.type === 'code' ? (block.lang || 'text') : block.type) + '\n' + (block.content || '') + '\n```';
+
+      if (window.marked) {
+        window.marked.setOptions({ gfm: true, breaks: true });
+        inner.innerHTML = window.marked.parse(md, { renderer: createRenderer() });
+      } else {
+        inner.innerHTML = '<pre style="margin:0;white-space:pre-wrap;font-family:var(--font-mono);font-size:12.5px;">' + escapeHtml(md) + '</pre>';
+      }
+
+      wrapper.appendChild(tb);
+      wrapper.appendChild(inner);
+
+      wrapper.addEventListener('click', (e) => {
+        if (e.target.closest('.code-copy-btn')) return;
+        onSelectBlock(idx);
+      });
+
+      container.appendChild(wrapper);
+    });
+
+    attachAnnotationHover(container);
+    attachCopyButtons(container, i18n, onToast);
+    renderChartBlocks(container, chartConfigs, i18n);
+    renderMermaidBlocks(container, currentSeq, i18n);
+  }
+
+  window.CoderRenderer = {
+    renderMarkdown,
+    renderBlocks,
+    destroyCharts
+  };
+})();
+
+</script>
+  <script>
+/* Editor helper: syntax highlight overlay, snippet insertions, Tab indentation, stats */
+(function () {
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function highlightCodeTokens(raw, lang) {
+    // Use highlight.js inside code blocks if loaded (skip html-preview/mermaid/chart custom polish)
+    const isHtml = lang === 'html' || lang === 'html-preview' || lang === 'xml';
+    const isJson = lang === 'json' || lang === 'chart';
+
+    // Lightweight regex highlighter (zero lag, works offline & online, preserves exact character offsets!)
+    let s = escapeHtml(raw);
+
+    // Save strings/comments with placeholders to avoid double-highlighting
+    const stash = [];
+    const put = (html) => {
+      const id = '\u0000T' + stash.length + '\u0000';
+      stash.push(html);
+      return id;
+    };
+
+    // Comments (//..., #... in python/bash, /*...*/)
+    s = s.replace(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)/g, (m) => put('<span class="tok-cmt">' + m + '</span>'));
+    if (lang === 'python' || lang === 'py' || lang === 'bash' || lang === 'sh' || lang === 'yaml') {
+      s = s.replace(/(#[^\n]*)/g, (m) => put('<span class="tok-cmt">' + m + '</span>'));
+    }
+
+    // Strings
+    s = s.replace(/(&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;|'(?:\\.|[^'])*'|`(?:\\.|[^`])*`)/g, (m) => {
+      return put('<span class="tok-str">' + m + '</span>');
+    });
+
+    if (isHtml) {
+      s = s.replace(/(&lt;\/?[a-zA-Z0-9-]+|\/?&gt;)/g, (m) => put('<span class="tok-tag">' + m + '</span>'));
+    } else if (isJson) {
+      s = s.replace(/(\u0000T\d+\u0000)(?=\s*:)/g, (m) => {
+        const idx = parseInt(m.replace(/\u0000T|\u0000/g, ''), 10);
+        stash[idx] = stash[idx].replace('tok-str', 'tok-prop');
+        return m;
+      });
+    } else if (lang === 'mermaid') {
+      s = s.replace(/\b(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|TD|LR|RL|BT|end)\b/g, '<span class="tok-kw">$1</span>');
+      s = s.replace(/(--&gt;|==&gt;|-&gt;&gt;|--\|)/g, '<span class="tok-ann-delim">$1</span>');
+    } else {
+      const kw = /\b(const|let|var|function|return|if|else|for|while|do|switch|case|break|continue|class|def|import|from|export|default|using|namespace|include|int|long|double|float|char|bool|void|auto|struct|public|private|new|try|catch|finally|async|await|true|false|null|None|True|False|std|cout|cin|endl|in|not|and|or)\b/g;
+      s = s.replace(kw, '<span class="tok-kw">$1</span>');
+    }
+
+    // Numbers
+    s = s.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+
+    // Restore stashed spans
+    s = s.replace(/\u0000T(\d+)\u0000/g, (_m, i) => stash[parseInt(i, 10)]);
+    return s;
+  }
+
+  function highlightCodeLineWithAnnotations(line, lang) {
+    const annRegex = /\[\[([\s\S]*?)\|([\s\S]*?)\]\]/g;
+    if (!annRegex.test(line)) {
+      return '<span class="tok-code-line">' + highlightCodeTokens(line, lang) + '</span>';
+    }
+    annRegex.lastIndex = 0;
+    let out = '';
+    let last = 0;
+    let match;
+    while ((match = annRegex.exec(line)) !== null) {
+      if (match.index > last) {
+        out += '<span class="tok-code-line">' + highlightCodeTokens(line.slice(last, match.index), lang) + '</span>';
+      }
+      out +=
+        '<span class="tok-ann">' +
+          '<span class="tok-ann-delim">[[</span>' +
+          highlightCodeTokens(match[1], lang) +
+          '<span class="tok-ann-delim">|</span>' +
+          '<span class="tok-ann-desc">' + escapeHtml(match[2]) + '</span>' +
+          '<span class="tok-ann-delim">]]</span>' +
+        '</span>';
+      last = annRegex.lastIndex;
+    }
+    if (last < line.length) {
+      out += '<span class="tok-code-line">' + highlightCodeTokens(line.slice(last), lang) + '</span>';
+    }
+    return out;
+  }
+
+  function highlightMarkdownLine(line) {
+    // Headings
+    if (/^#{1,6}\s/.test(line)) {
+      return '<span class="tok-heading">' + escapeHtml(line) + '</span>';
+    }
+    // Horizontal rule
+    if (/^(\*{3,}|-{3,}|_{3,})\s*$/.test(line)) {
+      return '<span class="tok-hr">' + escapeHtml(line) + '</span>';
+    }
+    // Blockquote
+    if (/^\s*&gt;\s/.test(escapeHtml(line))) {
+      return '<span class="tok-quote">' + escapeHtml(line) + '</span>';
+    }
+
+    let s = escapeHtml(line);
+
+    // Inline code
+    const stash = [];
+    const put = (html) => {
+      const id = '\u0000M' + stash.length + '\u0000';
+      stash.push(html);
+      return id;
+    };
+    s = s.replace(/(`[^`]+`)/g, (m) => put('<span class="tok-inline-code">' + m + '</span>'));
+
+    // Bold
+    s = s.replace(/(\*\*[^*]+\*\*)/g, '<span class="tok-bold">$1</span>');
+    // Italic
+    s = s.replace(/(^|[^*])(\*[^*\n]+\*)(?!\*)/g, '$1<span class="tok-italic">$2</span>');
+    // Links [text](url)
+    s = s.replace(/(\[[^\]]+\])(\([^)]+\))/g, '<span class="tok-link">$1</span><span class="tok-url">$2</span>');
+    // List marker
+    s = s.replace(/^(\s*(?:[-*+]|\d+\.)\s)/, '<span class="tok-list">$1</span>');
+    // Table pipes
+    if (s.includes('|')) {
+      s = s.replace(/\|/g, '<span class="tok-pipe">|</span>');
+    }
+
+    s = s.replace(/\u0000M(\d+)\u0000/g, (_m, i) => stash[parseInt(i, 10)]);
+    return s;
+  }
+
+  function highlightDocument(text) {
+    const lines = (text || '').split('\n');
+    let inFence = false;
+    let fenceLang = '';
+    const out = lines.map((line) => {
+      const fenceMatch = line.match(/^```([^\s`]*)(.*)$/);
+      if (fenceMatch) {
+        if (!inFence) {
+          inFence = true;
+          fenceLang = (fenceMatch[1] || '').trim().toLowerCase();
+          const isSpecial = fenceLang === 'html-preview' || fenceLang === 'mermaid' || fenceLang === 'chart';
+          const langClass = isSpecial ? 'tok-fence-special' : 'tok-fence-lang';
+          return (
+            '<span class="tok-fence">```</span>' +
+            '<span class="' + langClass + '">' + escapeHtml(fenceMatch[1] || '') + '</span>' +
+            '<span class="tok-fence">' + escapeHtml(fenceMatch[2] || '') + '</span>'
+          );
+        } else {
+          inFence = false;
+          fenceLang = '';
+          return '<span class="tok-fence">' + escapeHtml(line) + '</span>';
+        }
+      }
+      if (inFence) {
+        return highlightCodeLineWithAnnotations(line, fenceLang);
+      }
+      return highlightMarkdownLine(line);
+    });
+    // Preserve trailing newline for identical scroll height with textarea
+    return out.join('\n') + (text.endsWith('\n') ? '\n' : '');
+  }
+
+  function syncHighlight(textarea) {
+    const codeEl = document.getElementById('editor-highlight-code');
+    const preEl = document.getElementById('editor-highlight');
+    if (!codeEl || !preEl || !textarea) return;
+    codeEl.innerHTML = highlightDocument(textarea.value || '');
+    preEl.scrollTop = textarea.scrollTop;
+    preEl.scrollLeft = textarea.scrollLeft;
+  }
+
+  function getSnippets(lang) {
+    const isZh = lang === 'zh-TW';
+    return {
+      heading: isZh ? '\n## 新段落標題\n' : '\n## Section Heading\n',
+      bold: isZh ? '**重點文字**' : '**bold text**',
+      table: isZh
+        ? '\n| 欄位 A | 欄位 B |\n| --- | --- |\n| 內容 1 | 內容 2 |\n'
+        : '\n| Column A | Column B |\n| --- | --- |\n| Value 1 | Value 2 |\n',
+      annotated: isZh
+        ? '\n```js\nfunction greet(name) {\n  [[return `Hello, ${name}!`;|回傳組合後的問候字串]]\n}\n```\n'
+        : '\n```js\nfunction greet(name) {\n  [[return `Hello, ${name}!`;|Return formatted greeting string]]\n}\n```\n',
+      'html-preview': isZh
+        ? '\n```html-preview\n<div style="font-family:system-ui;padding:16px;">\n  <h3>HTML 預覽</h3>\n  <button onclick="this.textContent=\'已點擊！\'">點我測試</button>\n</div>\n```\n'
+        : '\n```html-preview\n<div style="font-family:system-ui;padding:16px;">\n  <h3>HTML Preview</h3>\n  <button onclick="this.textContent=\'Clicked!\'">Click Me</button>\n</div>\n```\n',
+      mermaid: isZh
+        ? '\n```mermaid\ngraph TD\n  A[開始] --> B{條件判斷}\n  B -->|是| C[執行任務]\n  B -->|否| D[結束]\n```\n'
+        : '\n```mermaid\ngraph TD\n  A[Start] --> B{Condition}\n  B -->|Yes| C[Execute]\n  B -->|No| D[End]\n```\n',
+      chart: isZh
+        ? '\n```chart\n{\n  "type": "bar",\n  "title": "每月銷售",\n  "labels": ["一月", "二月", "三月"],\n  "datasets": [\n    { "label": "2026", "data": [12, 19, 8] }\n  ]\n}\n```\n'
+        : '\n```chart\n{\n  "type": "bar",\n  "title": "Monthly Sales",\n  "labels": ["Jan", "Feb", "Mar"],\n  "datasets": [\n    { "label": "2026", "data": [12, 19, 8] }\n  ]\n}\n```\n'
+    };
+  }
+
+  function insertAtCursor(textarea, text) {
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const value = textarea.value;
+    textarea.value = value.slice(0, start) + text + value.slice(end);
+    const nextPos = start + text.length;
+    textarea.selectionStart = nextPos;
+    textarea.selectionEnd = nextPos;
+    textarea.focus();
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function updateStats(textarea, statsEl, i18n) {
+    const val = textarea.value || '';
+    const lines = val ? val.split('\n').length : 1;
+    statsEl.textContent = i18n.t('statsFormat', { lines: lines, chars: val.length });
+  }
+
+  function initEditor(textarea, statsEl, i18n, onInput) {
+    const preEl = document.getElementById('editor-highlight');
+
+    textarea.addEventListener('input', () => {
+      syncHighlight(textarea);
+      updateStats(textarea, statsEl, i18n);
+      onInput(textarea.value);
+    });
+
+    textarea.addEventListener('scroll', () => {
+      if (preEl) {
+        preEl.scrollTop = textarea.scrollTop;
+        preEl.scrollLeft = textarea.scrollLeft;
+      }
+    });
+
+    textarea.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        insertAtCursor(textarea, '  ');
+      }
+    });
+
+    document.querySelectorAll('.snippet-btn[data-insert]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-insert');
+        const map = getSnippets(i18n.getLanguage());
+        if (map[key]) insertAtCursor(textarea, map[key]);
+      });
+    });
+
+    syncHighlight(textarea);
+  }
+
+  window.CoderEditor = {
+    initEditor,
+    syncHighlight,
+    updateStats
+  };
+})();
+
+</script>
+  <script>
+/* Import / Export (.codemd & .zip via JSZip) */
+(function () {
+  function sanitizeFilename(title, fallback) {
+    const cleaned = (title || '')
+      .replace(/[\\/:*?"<>|]/g, '_')
+      .trim()
+      .slice(0, 80);
+    return cleaned || fallback || 'note';
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportSingleNote(note, i18n) {
+    const name = sanitizeFilename(note.title, i18n.t('untitled')) + '.codemd';
+    const blob = new Blob([note.content || ''], { type: 'text/markdown;charset=utf-8' });
+    triggerDownload(blob, name);
+    return name;
+  }
+
+  async function exportNotesAsZip(notes, i18n) {
+    if (!window.JSZip) {
+      throw new Error('JSZip not loaded');
+    }
+    const zip = new window.JSZip();
+    const usedNames = {};
+
+    notes.forEach((note) => {
+      const base = sanitizeFilename(note.title, i18n.t('untitled'));
+      let candidate = base + '.codemd';
+      let counter = 2;
+      while (usedNames[candidate.toLowerCase()]) {
+        candidate = base + '_' + counter + '.codemd';
+        counter += 1;
+      }
+      usedNames[candidate.toLowerCase()] = true;
+      zip.file(candidate, note.content || '');
+    });
+
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const stamp = new Date().toISOString().slice(0, 10);
+    const zipName = 'coder-notes-' + stamp + '.zip';
+    triggerDownload(blob, zipName);
+    return zipName;
+  }
+
+  function stripExtension(filename) {
+    const base = filename.split('/').pop().split('\\').pop();
+    return base.replace(/\.(codemd|md|txt)$/i, '').trim();
+  }
+
+  async function importFiles(fileList) {
+    const imported = [];
+    const files = Array.from(fileList || []);
+
+    for (const file of files) {
+      const lower = file.name.toLowerCase();
+      if (lower.endsWith('.zip')) {
+        if (!window.JSZip) {
+          throw new Error('JSZip not loaded');
+        }
+        const zip = await window.JSZip.loadAsync(file);
+        const entries = Object.keys(zip.files);
+        for (const entryName of entries) {
+          const entry = zip.files[entryName];
+          if (entry.dir) continue;
+          if (/\.(codemd|md|txt)$/i.test(entryName)) {
+            const content = await entry.async('string');
+            imported.push({
+              title: stripExtension(entryName) || 'Imported Note',
+              content: content
+            });
+          }
+        }
+      } else if (/\.(codemd|md|txt)$/i.test(lower)) {
+        const content = await file.text();
+        imported.push({
+          title: stripExtension(file.name) || 'Imported Note',
+          content: content
+        });
+      }
+    }
+
+    return imported;
+  }
+
+  window.CoderIO = {
+    exportSingleNote,
+    exportNotesAsZip,
+    importFiles
+  };
+})();
+
+</script>
+  <script>
+/* Main App Controller for Coder Notes */
+(function () {
+  const i18n = window.CoderI18n;
+  const storage = window.CoderStorage;
+  const inspector = window.CoderInspector;
+  const renderer = window.CoderRenderer;
+  const editorHelper = window.CoderEditor;
+  const io = window.CoderIO;
+
+  const state = storage.loadState(i18n);
+  let activeNoteId = state.notes[0] ? state.notes[0].id : null;
+  let searchQuery = '';
+  let renderTimer = null;
+
+  // Visual Preview Edit & Properties Table state
+  let visualEditEnabled = true;
+  let propsPanelOpen = true;
+  let selectedBlockIndex = null;
+  let currentBlocks = [];
+
+  // DOM References
+  const workspaceEl = document.getElementById('workspace');
+  const noteListEl = document.getElementById('note-list');
+  const noteCountEl = document.getElementById('note-count');
+  const titleInputEl = document.getElementById('note-title-input');
+  const saveStatusEl = document.getElementById('save-status');
+  const searchInputEl = document.getElementById('search-input');
+  const editorEl = document.getElementById('markdown-editor');
+  const editorStatsEl = document.getElementById('editor-stats');
+  const previewEl = document.getElementById('preview-content');
+  const previewAddBar = document.getElementById('preview-add-bar');
+  const propertiesPanel = document.getElementById('properties-panel');
+  const propertiesTableWrap = document.getElementById('properties-table-wrap');
+  const btnToggleVisualEdit = document.getElementById('btn-toggle-visual-edit');
+  const btnToggleProps = document.getElementById('btn-toggle-props');
+  const btnCloseProps = document.getElementById('btn-close-props');
+  const fileImportInput = document.getElementById('file-import-input');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-body');
+  const modalFooter = document.getElementById('modal-footer');
+  const modalCloseBtn = document.getElementById('modal-close');
+  const toastContainer = document.getElementById('toast-container');
+
+  function showToast(message, type) {
+    const el = document.createElement('div');
+    el.className = 'toast' + (type ? ' ' + type : '');
+    el.textContent = message;
+    toastContainer.appendChild(el);
+    setTimeout(() => {
+      el.remove();
+    }, 2600);
+  }
+
+  function formatTimestamp(ts) {
+    const d = new Date(ts);
+    const locale = i18n.getLanguage() === 'zh-TW' ? 'zh-TW' : 'en-US';
+    return d.toLocaleString(locale, {
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+
+  function getActiveNote() {
+    return state.notes.find((n) => n.id === activeNoteId) || null;
+  }
+
+  function persist() {
+    storage.saveState(state);
+    saveStatusEl.textContent = i18n.t('saved');
+    setTimeout(() => {
+      if (saveStatusEl.textContent === i18n.t('saved')) {
+        saveStatusEl.textContent = '';
+      }
+    }, 1500);
+  }
+
+  function syncBlocksFromNote() {
+    const note = getActiveNote();
+    currentBlocks = inspector.parseBlocks(note ? note.content : '');
+    if (selectedBlockIndex !== null && selectedBlockIndex >= currentBlocks.length) {
+      selectedBlockIndex = currentBlocks.length > 0 ? currentBlocks.length - 1 : null;
+    }
+  }
+
+  function commitBlocksToNote(options) {
+    const opts = options || {};
+    const note = getActiveNote();
+    if (!note) return;
+    const md = inspector.serializeBlocks(currentBlocks);
+    note.content = md;
+    note.updatedAt = Date.now();
+    editorEl.value = md;
+    editorHelper.syncHighlight(editorEl);
+    editorHelper.updateStats(editorEl, editorStatsEl, i18n);
+    persist();
+    renderNoteList();
+    if (opts.immediatePreview) {
+      renderPreviewOnly();
+    } else {
+      schedulePreviewOnly();
+    }
+    if (opts.refreshProps) {
+      renderPropsTable();
+    }
+  }
+
+  function renderPreviewOnly() {
+    previewEl.classList.toggle('visual-edit-active', visualEditEnabled);
+    renderer.renderBlocks(currentBlocks, previewEl, i18n, {
+      selectedIndex: visualEditEnabled ? selectedBlockIndex : null,
+      onSelectBlock: (idx) => {
+        if (!visualEditEnabled) return;
+        selectedBlockIndex = idx;
+        if (!propsPanelOpen) {
+          propsPanelOpen = true;
+          updateInspectorVisibility();
+        }
+        highlightSelectedBlock();
+        renderPropsTable();
+      },
+      onMoveBlock: (idx, delta) => moveBlock(idx, delta),
+      onDeleteBlock: (idx) => deleteBlock(idx),
+      onToast: showToast
+    });
+  }
+
+  function highlightSelectedBlock() {
+    previewEl.querySelectorAll('.pv-block').forEach((el) => {
+      const idx = parseInt(el.getAttribute('data-block-index'), 10);
+      el.classList.toggle('selected', visualEditEnabled && idx === selectedBlockIndex);
+    });
+  }
+
+  function renderPropsTable() {
+    if (!propsPanelOpen) return;
+    inspector.renderPropertiesTable({
+      container: propertiesTableWrap,
+      note: getActiveNote(),
+      blocks: currentBlocks,
+      selectedIndex: selectedBlockIndex,
+      i18n: i18n,
+      onUpdateNoteTitle: (newTitle) => {
+        const note = getActiveNote();
+        if (!note) return;
+        note.title = newTitle;
+        note.updatedAt = Date.now();
+        titleInputEl.value = newTitle;
+        persist();
+        renderNoteList();
+      },
+      onUpdateBlock: (idx, patch, refreshProps) => {
+        if (!currentBlocks[idx]) return;
+        Object.assign(currentBlocks[idx], patch);
+        commitBlocksToNote({ refreshProps: Boolean(refreshProps) });
+      },
+      onMoveBlock: (idx, delta) => moveBlock(idx, delta),
+      onDeleteBlock: (idx) => deleteBlock(idx),
+      onAddBlock: (kind) => addBlock(kind),
+      onClearSelection: () => {
+        selectedBlockIndex = null;
+        highlightSelectedBlock();
+        renderPropsTable();
+      }
+    });
+  }
+
+  function addBlock(kind) {
+    const note = getActiveNote();
+    if (!note) return;
+    const tpl = inspector.getNewBlockTemplate(kind, i18n.getLanguage());
+    const insertIdx = (selectedBlockIndex !== null && selectedBlockIndex >= 0 && selectedBlockIndex < currentBlocks.length)
+      ? selectedBlockIndex + 1
+      : currentBlocks.length;
+    currentBlocks.splice(insertIdx, 0, tpl);
+    selectedBlockIndex = insertIdx;
+    if (!propsPanelOpen) {
+      propsPanelOpen = true;
+      updateInspectorVisibility();
+    }
+    commitBlocksToNote({ immediatePreview: true, refreshProps: true });
+    showToast(i18n.t('blockAdded'), 'success');
+    const newEl = previewEl.querySelector('[data-block-index="' + insertIdx + '"]');
+    if (newEl && newEl.scrollIntoView) {
+      newEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function moveBlock(idx, delta) {
+    const target = idx + delta;
+    if (target < 0 || target >= currentBlocks.length) return;
+    const item = currentBlocks.splice(idx, 1)[0];
+    currentBlocks.splice(target, 0, item);
+    selectedBlockIndex = target;
+    commitBlocksToNote({ immediatePreview: true, refreshProps: true });
+  }
+
+  function deleteBlock(idx) {
+    if (idx < 0 || idx >= currentBlocks.length) return;
+    currentBlocks.splice(idx, 1);
+    if (selectedBlockIndex === idx) {
+      selectedBlockIndex = currentBlocks.length > 0 ? Math.max(0, idx - 1) : null;
+    } else if (selectedBlockIndex !== null && selectedBlockIndex > idx) {
+      selectedBlockIndex -= 1;
+    }
+    commitBlocksToNote({ immediatePreview: true, refreshProps: true });
+    showToast(i18n.t('blockDeleted'));
+  }
+
+  function updateInspectorVisibility() {
+    btnToggleVisualEdit.classList.toggle('toggle-active', visualEditEnabled);
+    btnToggleProps.classList.toggle('toggle-active', propsPanelOpen);
+    previewAddBar.classList.toggle('hidden', !visualEditEnabled);
+    propertiesPanel.classList.toggle('hidden', !propsPanelOpen);
+    previewEl.classList.toggle('visual-edit-active', visualEditEnabled);
+  }
+
+  function schedulePreviewOnly() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(() => {
+      renderPreviewOnly();
+    }, 150);
+  }
+
+  function renderNoteList() {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = state.notes
+      .slice()
+      .sort((a, b) => b.updatedAt - a.updatedAt)
+      .filter((n) => {
+        if (!q) return true;
+        return n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q);
+      });
+
+    noteCountEl.textContent = String(state.notes.length);
+    noteListEl.innerHTML = '';
+
+    if (filtered.length === 0) {
+      const empty = document.createElement('li');
+      empty.className = 'sidebar-empty';
+      empty.textContent = i18n.t('noMatches');
+      noteListEl.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach((note) => {
+      const li = document.createElement('li');
+      li.className = 'note-item' + (note.id === activeNoteId ? ' active' : '');
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', note.id === activeNoteId ? 'true' : 'false');
+
+      const main = document.createElement('div');
+      main.className = 'note-item-main';
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'note-item-title';
+      titleDiv.textContent = note.title || i18n.t('untitled');
+      const timeDiv = document.createElement('div');
+      timeDiv.className = 'note-item-time';
+      timeDiv.textContent = formatTimestamp(note.updatedAt);
+      main.appendChild(titleDiv);
+      main.appendChild(timeDiv);
+
+      const actions = document.createElement('div');
+      actions.className = 'note-item-actions';
+
+      const renameBtn = document.createElement('button');
+      renameBtn.type = 'button';
+      renameBtn.className = 'mini-action-btn';
+      renameBtn.title = i18n.t('renameNote');
+      renameBtn.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+      renameBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openRenameModal(note);
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'mini-action-btn delete';
+      delBtn.title = i18n.t('deleteNote');
+      delBtn.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDeleteModal(note);
+      });
+
+      actions.appendChild(renameBtn);
+      actions.appendChild(delBtn);
+
+      li.appendChild(main);
+      li.appendChild(actions);
+
+      li.addEventListener('click', () => {
+        selectNote(note.id);
+        if (window.innerWidth <= 768) {
+          workspaceEl.classList.add('sidebar-collapsed');
+        }
+      });
+
+      noteListEl.appendChild(li);
+    });
+  }
+
+  function selectNote(id) {
+    activeNoteId = id;
+    selectedBlockIndex = null;
+    const note = getActiveNote();
+    if (note) {
+      titleInputEl.value = note.title;
+      editorEl.value = note.content;
+      editorEl.disabled = false;
+      titleInputEl.disabled = false;
+    } else {
+      titleInputEl.value = '';
+      editorEl.value = '';
+      editorEl.disabled = true;
+      titleInputEl.disabled = true;
+    }
+    syncBlocksFromNote();
+    editorHelper.syncHighlight(editorEl);
+    editorHelper.updateStats(editorEl, editorStatsEl, i18n);
+    renderNoteList();
+    renderPreviewOnly();
+    renderPropsTable();
+  }
+
+  function createNote(title, content) {
+    const newNote = {
+      id: storage.generateId(),
+      title: title || i18n.t('untitled'),
+      content: content !== undefined ? content : '# ' + (title || i18n.t('untitled')) + '\n\n',
+      updatedAt: Date.now()
+    };
+    state.notes.unshift(newNote);
+    persist();
+    selectNote(newNote.id);
+    return newNote;
+  }
+
+  function closeModal() {
+    modalBackdrop.classList.add('hidden');
+    modalBody.innerHTML = '';
+    modalFooter.innerHTML = '';
+  }
+
+  function openModal(title, bodyNode, buttons) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = '';
+    modalBody.appendChild(bodyNode);
+    modalFooter.innerHTML = '';
+    buttons.forEach((cfg) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = cfg.className || 'toolbar-btn';
+      btn.textContent = cfg.label;
+      btn.addEventListener('click', cfg.onClick);
+      modalFooter.appendChild(btn);
+    });
+    modalBackdrop.classList.remove('hidden');
+  }
+
+  function openRenameModal(note) {
+    const wrap = document.createElement('div');
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'modal-input';
+    input.maxLength = 120;
+    input.value = note.title;
+    wrap.appendChild(input);
+
+    const commit = () => {
+      const next = input.value.trim() || i18n.t('untitled');
+      note.title = next;
+      note.updatedAt = Date.now();
+      if (note.id === activeNoteId) {
+        titleInputEl.value = next;
+      }
+      persist();
+      renderNoteList();
+      renderPropsTable();
+      closeModal();
+      showToast(i18n.t('noteRenamed'), 'success');
+    };
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') commit();
+      if (e.key === 'Escape') closeModal();
+    });
+
+    openModal(i18n.t('renameNote'), wrap, [
+      { label: i18n.t('cancel'), className: 'toolbar-btn', onClick: closeModal },
+      { label: i18n.t('save'), className: 'primary-btn', onClick: commit }
+    ]);
+    setTimeout(() => {
+      input.focus();
+      input.select();
+    }, 30);
+  }
+
+  function openDeleteModal(note) {
+    const p = document.createElement('p');
+    p.style.margin = '0';
+    p.textContent = i18n.t('deleteConfirmMsg', { title: note.title || i18n.t('untitled') });
+
+    openModal(i18n.t('deleteNote'), p, [
+      { label: i18n.t('cancel'), className: 'toolbar-btn', onClick: closeModal },
+      {
+        label: i18n.t('deleteBtn'),
+        className: 'danger-btn',
+        onClick: () => {
+          state.notes = state.notes.filter((n) => n.id !== note.id);
+          if (state.notes.length === 0) {
+            createNote(i18n.t('untitled'), '');
+          } else if (activeNoteId === note.id) {
+            selectNote(state.notes[0].id);
+          } else {
+            renderNoteList();
+          }
+          persist();
+          closeModal();
+          showToast(i18n.t('noteDeleted'));
+        }
+      }
+    ]);
+  }
+
+  function openMultiExportModal() {
+    const wrap = document.createElement('div');
+    const toggleAllBtn = document.createElement('button');
+    toggleAllBtn.type = 'button';
+    toggleAllBtn.className = 'toolbar-btn';
+    toggleAllBtn.textContent = i18n.t('selectAll');
+    wrap.appendChild(toggleAllBtn);
+
+    const list = document.createElement('div');
+    list.className = 'export-checklist';
+    const checkboxes = [];
+
+    state.notes.forEach((note) => {
+      const label = document.createElement('label');
+      label.className = 'export-check-item';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = true;
+      cb.value = note.id;
+      const span = document.createElement('span');
+      span.textContent = note.title || i18n.t('untitled');
+      label.appendChild(cb);
+      label.appendChild(span);
+      list.appendChild(label);
+      checkboxes.push(cb);
+    });
+    wrap.appendChild(list);
+
+    const exportBtnLabel = (count) => i18n.t('exportSelected', { count: count });
+
+    toggleAllBtn.addEventListener('click', () => {
+      const allChecked = checkboxes.every((cb) => cb.checked);
+      checkboxes.forEach((cb) => {
+        cb.checked = !allChecked;
+      });
+      updateExportCount();
+    });
+
+    function updateExportCount() {
+      const count = checkboxes.filter((cb) => cb.checked).length;
+      const btn = modalFooter.querySelector('.primary-btn');
+      if (btn) btn.textContent = exportBtnLabel(count);
+    }
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', updateExportCount));
+
+    openModal(i18n.t('exportZipModalTitle'), wrap, [
+      { label: i18n.t('cancel'), className: 'toolbar-btn', onClick: closeModal },
+      {
+        label: exportBtnLabel(state.notes.length),
+        className: 'primary-btn',
+        onClick: async () => {
+          const selectedIds = new Set(checkboxes.filter((cb) => cb.checked).map((cb) => cb.value));
+          const chosen = state.notes.filter((n) => selectedIds.has(n.id));
+          if (chosen.length === 0) {
+            showToast(i18n.t('noNotesSelected'), 'error');
+            return;
+          }
+          try {
+            await io.exportNotesAsZip(chosen, i18n);
+            closeModal();
+            showToast(i18n.t('exportedZip', { count: chosen.length }), 'success');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        }
+      }
+    ]);
+  }
+
+  function setupResizer() {
+    const resizer = document.getElementById('pane-resizer');
+    const editorPane = document.getElementById('editor-pane');
+    const previewPane = document.getElementById('preview-pane');
+    let isDragging = false;
+
+    resizer.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      resizer.classList.add('dragging');
+      e.preventDefault();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const sidebar = document.getElementById('sidebar');
+      const sidebarHidden = workspaceEl.classList.contains('sidebar-collapsed') || window.innerWidth <= 768;
+      const offsetLeft = sidebarHidden ? 0 : sidebar.getBoundingClientRect().width;
+      const available = workspaceEl.getBoundingClientRect().width - offsetLeft - resizer.offsetWidth;
+      if (available < 300) return;
+      const relX = e.clientX - workspaceEl.getBoundingClientRect().left - offsetLeft;
+      const ratio = Math.min(0.75, Math.max(0.25, relX / available));
+      editorPane.style.flex = '0 0 ' + (ratio * 100).toFixed(2) + '%';
+      previewPane.style.flex = '1 1 0%';
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      resizer.classList.remove('dragging');
+    });
+  }
+
+  function bindEvents() {
+    document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+      workspaceEl.classList.toggle('sidebar-collapsed');
+    });
+
+    document.getElementById('btn-new-note').addEventListener('click', () => {
+      createNote(i18n.t('untitled'), '# ' + i18n.t('untitled') + '\n\n');
+      showToast(i18n.t('noteCreated'), 'success');
+      titleInputEl.focus();
+      titleInputEl.select();
+    });
+
+    titleInputEl.addEventListener('input', () => {
+      const note = getActiveNote();
+      if (!note) return;
+      note.title = titleInputEl.value;
+      note.updatedAt = Date.now();
+      persist();
+      renderNoteList();
+      if (selectedBlockIndex === null) renderPropsTable();
+    });
+
+    searchInputEl.addEventListener('input', () => {
+      searchQuery = searchInputEl.value;
+      renderNoteList();
+    });
+
+    document.querySelectorAll('.view-btn[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-view');
+        workspaceEl.classList.remove('view-edit', 'view-split', 'view-preview');
+        workspaceEl.classList.add('view-' + mode);
+        document.querySelectorAll('.view-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        if (mode === 'split') {
+          document.getElementById('editor-pane').style.flex = '';
+          document.getElementById('preview-pane').style.flex = '';
+        }
+      });
+    });
+
+    // Visual Edit & Properties Table toggles
+    btnToggleVisualEdit.addEventListener('click', () => {
+      visualEditEnabled = !visualEditEnabled;
+      updateInspectorVisibility();
+      highlightSelectedBlock();
+    });
+
+    btnToggleProps.addEventListener('click', () => {
+      propsPanelOpen = !propsPanelOpen;
+      updateInspectorVisibility();
+      if (propsPanelOpen) renderPropsTable();
+    });
+
+    btnCloseProps.addEventListener('click', () => {
+      propsPanelOpen = false;
+      updateInspectorVisibility();
+    });
+
+    document.querySelectorAll('.pv-add-btn[data-pv-add]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        addBlock(btn.getAttribute('data-pv-add'));
+      });
+    });
+
+    document.getElementById('btn-export-single').addEventListener('click', () => {
+      const note = getActiveNote();
+      if (!note) return;
+      const filename = io.exportSingleNote(note, i18n);
+      showToast(i18n.t('exportedSingle', { name: filename }), 'success');
+    });
+
+    document.getElementById('btn-export-multi').addEventListener('click', () => {
+      openMultiExportModal();
+    });
+
+    document.getElementById('btn-import').addEventListener('click', () => {
+      fileImportInput.value = '';
+      fileImportInput.click();
+    });
+
+    fileImportInput.addEventListener('change', async () => {
+      if (!fileImportInput.files || fileImportInput.files.length === 0) return;
+      try {
+        const items = await io.importFiles(fileImportInput.files);
+        if (items.length === 0) {
+          showToast(i18n.t('importEmpty'), 'error');
+          return;
+        }
+        let lastCreated = null;
+        items.forEach((item) => {
+          lastCreated = createNote(item.title, item.content);
+        });
+        if (lastCreated) selectNote(lastCreated.id);
+        showToast(i18n.t('importedCount', { count: items.length }), 'success');
+      } catch (err) {
+        showToast(i18n.t('importError', { msg: err.message }), 'error');
+      }
+    });
+
+    document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+      const next = i18n.getLanguage() === 'zh-TW' ? 'en' : 'zh-TW';
+      state.language = next;
+      i18n.setLanguage(next);
+      i18n.applyDomTranslations(document);
+      persist();
+      renderNoteList();
+      editorHelper.updateStats(editorEl, editorStatsEl, i18n);
+      renderPreviewOnly();
+      renderPropsTable();
+    });
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modalBackdrop.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    setupResizer();
+  }
+
+  function init() {
+    i18n.applyDomTranslations(document);
+    updateInspectorVisibility();
+    editorHelper.initEditor(editorEl, editorStatsEl, i18n, (content) => {
+      const note = getActiveNote();
+      if (!note) return;
+      note.content = content;
+      note.updatedAt = Date.now();
+      syncBlocksFromNote();
+      persist();
+      renderNoteList();
+      schedulePreviewOnly();
+      renderPropsTable();
+    });
+    bindEvents();
+    selectNote(activeNoteId);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
