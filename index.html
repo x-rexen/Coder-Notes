@@ -1741,7 +1741,7 @@ button, input, textarea, select {
             <button class="snippet-btn" type="button" data-insert="heading" data-i18n-title="tipHeading">H2</button>
             <button class="snippet-btn" type="button" data-insert="bold" data-i18n-title="tipBold">B</button>
             <button class="snippet-btn" type="button" data-insert="table" data-i18n-title="tipTable" data-i18n="btnTable">Table</button>
-            <button class="snippet-btn" type="button" data-insert="annotated" data-i18n-title="tipAnnotated">[[|]]</button>
+            <button class="snippet-btn" type="button" data-insert="annotated" data-i18n-title="tipAnnotated">@@|@@</button>
             <button class="snippet-btn" type="button" data-insert="html-preview" data-i18n-title="tipHtmlPreview">HTML</button>
             <button class="snippet-btn" type="button" data-insert="mermaid" data-i18n-title="tipMermaid">Mermaid</button>
             <button class="snippet-btn" type="button" data-insert="chart" data-i18n-title="tipChart">Chart</button>
@@ -1879,13 +1879,13 @@ button, input, textarea, select {
       previewLabel: '預覽',
       liveBadge: '即時',
       editorPlaceholder: '開始寫點筆記…',
-      annotationSyntaxHint: '[[程式碼|說明]]',
+      annotationSyntaxHint: '@@程式碼|說明@@',
       btnTable: '表格',
       btnAnnotated: '註解',
       tipHeading: '插入標題',
       tipBold: '粗體',
       tipTable: '表格',
-      tipAnnotated: '插入含 [[程式碼|說明]] 的程式碼區塊',
+      tipAnnotated: '插入含 @@程式碼|說明@@ 的程式碼區塊',
       tipHtmlPreview: 'HTML 預覽區塊',
       tipMermaid: 'Mermaid 圖表',
       tipChart: 'Chart.js 圖表',
@@ -1971,15 +1971,15 @@ button, input, textarea, select {
       defaultNoteTitle2: 'quicksort.py',
       defaultNoteContent1: `# C++ 競賽常用模板與工具
 
-在程式碼區塊內用 \`[[片段|說明]]\` 可以做並排註解，滑鼠移過去兩邊會跟著亮起來。
+在程式碼區塊內用 \`@@片段|說明@@\` 可以做並排註解，滑鼠移過去兩邊會跟著亮起來。
 
 \`\`\`cpp
 #include <iostream>
 using namespace std;
 
 int main() {
-  [[ios::sync_with_stdio(false);|關閉與 C stdio 同步，加快 IO]]
-  [[cin.tie(nullptr);|解除 cin 與 cout 綁定]]
+  @@ios::sync_with_stdio(false);|關閉與 C stdio 同步，加快 IO@@
+  @@cin.tie(nullptr);|解除 cin 與 cout 綁定@@
   int a, b;
   cin >> a >> b;
   cout << a + b << '\\n';
@@ -2031,8 +2031,8 @@ graph LR
 
 \`\`\`python
 def quicksort(arr):
-  [[if len(arr) <= 1: return arr|基本情況：長度 <= 1 直接回傳]]
-  [[pivot = arr[len(arr) // 2]|取中間元素當 pivot]]
+  @@if len(arr) <= 1: return arr|基本情況：長度 <= 1 直接回傳@@
+  @@pivot = arr[len(arr) // 2]|取中間元素當 pivot@@
   left = [x for x in arr if x < pivot]
   mid = [x for x in arr if x == pivot]
   right = [x for x in arr if x > pivot]
@@ -2089,13 +2089,13 @@ def quicksort(arr):
       previewLabel: 'Preview',
       liveBadge: 'Live',
       editorPlaceholder: 'Write something…',
-      annotationSyntaxHint: '[[code|note]]',
+      annotationSyntaxHint: '@@code|note@@',
       btnTable: 'Table',
       btnAnnotated: 'Note',
       tipHeading: 'Heading',
       tipBold: 'Bold',
       tipTable: 'Table',
-      tipAnnotated: 'Insert [[code|note]] block',
+      tipAnnotated: 'Insert @@code|note@@ block',
       tipHtmlPreview: 'HTML preview block',
       tipMermaid: 'Mermaid diagram',
       tipChart: 'Chart.js JSON',
@@ -2181,15 +2181,15 @@ def quicksort(arr):
       defaultNoteTitle2: 'quicksort.py',
       defaultNoteContent1: `# C++ Fast IO & Notes
 
-Use \`[[snippet|note]]\` inside any fenced code block to attach side-by-side annotations.
+Use \`@@snippet|note@@\` inside any fenced code block to attach side-by-side annotations.
 
 \`\`\`cpp
 #include <iostream>
 using namespace std;
 
 int main() {
-  [[ios::sync_with_stdio(false);|Untangle C++ streams from C stdio]]
-  [[cin.tie(nullptr);|Prevent cout flush before every cin]]
+  @@ios::sync_with_stdio(false);|Untangle C++ streams from C stdio@@
+  @@cin.tie(nullptr);|Prevent cout flush before every cin@@
   int a, b;
   cin >> a >> b;
   cout << a + b << '\\n';
@@ -2241,8 +2241,8 @@ Average time $O(n \\log n)$, worst case $O(n^2)$.
 
 \`\`\`python
 def quicksort(arr):
-  [[if len(arr) <= 1: return arr|Base case]]
-  [[pivot = arr[len(arr) // 2]|Middle pivot]]
+  @@if len(arr) <= 1: return arr|Base case@@
+  @@pivot = arr[len(arr) // 2]|Middle pivot@@
   left = [x for x in arr if x < pivot]
   mid = [x for x in arr if x == pivot]
   right = [x for x in arr if x > pivot]
@@ -2510,7 +2510,7 @@ def quicksort(arr):
     let htmlBlocks = 0;
     blocks.forEach((b) => {
       if (b.type === 'code') {
-        const matches = (b.content || '').match(/\[\[[\s\S]*?\|[\s\S]*?\]\]/g);
+        const matches = (b.content || '').match(/@@[\s\S]*?\|[\s\S]*?@@/g);
         if (matches) annotations += matches.length;
       } else if (b.type === 'chart') {
         charts += 1;
@@ -2581,8 +2581,8 @@ def quicksort(arr):
       type: 'code',
       lang: 'js',
       content: isZh
-        ? 'function sum(a, b) {\n  [[return a + b;|回傳兩數相加結果]]\n}'
-        : 'function sum(a, b) {\n  [[return a + b;|Return sum of two numbers]]\n}'
+        ? 'function sum(a, b) {\n  @@return a + b;|回傳兩數相加結果@@\n}'
+        : 'function sum(a, b) {\n  @@return a + b;|Return sum of two numbers@@\n}'
     };
   }
 
@@ -2812,11 +2812,11 @@ def quicksort(arr):
       const addAnnBtn = document.createElement('button');
       addAnnBtn.type = 'button';
       addAnnBtn.className = 'prop-mini-btn accent';
-      addAnnBtn.textContent = '+ [[code|note]]';
+      addAnnBtn.textContent = '+ @@code|note@@';
       addAnnBtn.addEventListener('click', () => {
         const snippet = i18n.getLanguage() === 'zh-TW'
-          ? '\n[[// 程式碼片段|說明文字]]'
-          : '\n[[// code snippet|explanation]]';
+          ? '\n@@// 程式碼片段|說明文字@@'
+          : '\n@@// code snippet|explanation@@';
         ta.value = (ta.value || '') + snippet;
         onUpdateBlock(selectedIndex, { content: ta.value }, false);
       });
@@ -3099,7 +3099,7 @@ def quicksort(arr):
 
 </script>
   <script>
-/* Markdown + Custom [[code|note]] + html-preview + Mermaid + Chart.js Renderer */
+/* Markdown + Custom @@code|note@@ + html-preview + Mermaid + Chart.js Renderer */
 (function () {
   let activeCharts = [];
   let renderSeq = 0;
@@ -3138,7 +3138,7 @@ def quicksort(arr):
 
   function parseAnnotatedCode(rawCode, lang, blockId, i18n) {
     const annotations = [];
-    const tokenPattern = /\[\[([\s\S]*?)\|([\s\S]*?)\]\]/g;
+    const tokenPattern = /@@([\s\S]*?)\|([\s\S]*?)@@/g;
     const processed = rawCode.replace(tokenPattern, (_match, snippet, desc) => {
       const idx = annotations.length;
       const placeholder = 'CNANN' + idx + 'TOKEN';
@@ -3785,7 +3785,7 @@ def quicksort(arr):
   }
 
   function highlightCodeLineWithAnnotations(line, lang) {
-    const annRegex = /\[\[([\s\S]*?)\|([\s\S]*?)\]\]/g;
+    const annRegex = /@@([\s\S]*?)\|([\s\S]*?)@@/g;
     if (!annRegex.test(line)) {
       return '<span class="tok-code-line">' + highlightCodeTokens(line, lang) + '</span>';
     }
@@ -3799,11 +3799,11 @@ def quicksort(arr):
       }
       out +=
         '<span class="tok-ann">' +
-          '<span class="tok-ann-delim">[[</span>' +
+          '<span class="tok-ann-delim">@@</span>' +
           highlightCodeTokens(match[1], lang) +
           '<span class="tok-ann-delim">|</span>' +
           '<span class="tok-ann-desc">' + escapeHtml(match[2]) + '</span>' +
-          '<span class="tok-ann-delim">]]</span>' +
+          '<span class="tok-ann-delim">@@</span>' +
         '</span>';
       last = annRegex.lastIndex;
     }
@@ -3929,8 +3929,8 @@ def quicksort(arr):
         ? '\n| 欄位 A | 欄位 B |\n| --- | --- |\n| 內容 1 | 內容 2 |\n'
         : '\n| Column A | Column B |\n| --- | --- |\n| Value 1 | Value 2 |\n',
       annotated: isZh
-        ? '\n```js\nfunction greet(name) {\n  [[return `Hello, ${name}!`;|回傳組合後的問候字串]]\n}\n```\n'
-        : '\n```js\nfunction greet(name) {\n  [[return `Hello, ${name}!`;|Return formatted greeting string]]\n}\n```\n',
+        ? '\n```js\nfunction greet(name) {\n  @@return `Hello, ${name}!`;|回傳組合後的問候字串@@\n}\n```\n'
+        : '\n```js\nfunction greet(name) {\n  @@return `Hello, ${name}!`;|Return formatted greeting string@@\n}\n```\n',
       'html-preview': isZh
         ? '\n```html-preview\n<div style="font-family:system-ui;padding:16px;">\n  <h3>HTML 預覽</h3>\n  <button onclick="this.textContent=\'已點擊！\'">點我測試</button>\n</div>\n```\n'
         : '\n```html-preview\n<div style="font-family:system-ui;padding:16px;">\n  <h3>HTML Preview</h3>\n  <button onclick="this.textContent=\'Clicked!\'">Click Me</button>\n</div>\n```\n',
